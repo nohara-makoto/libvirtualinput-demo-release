@@ -15,6 +15,14 @@ If the packages are private, authenticate once with your own GHCR credentials
 (`podman login ghcr.io`); do not copy credentials into this file. For the local
 trial the same digests were run under `localhost/*` tags.
 
+
+Verified remote refs: the Packages/registry version digests `b9dda8e7…`/`57958393…`
+(and the tags) resolve to the same image as the local platform manifests
+`da0d5647…`/`01f17d14…` (config `6cac654d…`/`9150e2ba…`, identical ordered
+diffIDs/entrypoint/user/env); pull by the remote version digest or tag works
+with an authenticated client. No private auth is required after the package
+visibility switch.
+
 ## 1) Pull and set the same GHCR full refs
 
 ```sh

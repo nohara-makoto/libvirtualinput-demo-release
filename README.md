@@ -59,6 +59,14 @@ Git history, raw logs, keys, credentials, or volumes.
 - Final publication/visibility and any public source root are the next gate
   (this stage is private; no old package/source/raw published).
 
+
+Verified remote refs: the Packages/registry version digests `b9dda8e7…`/`57958393…`
+(and the tags) resolve to the same image as the local platform manifests
+`da0d5647…`/`01f17d14…` (config `6cac654d…`/`9150e2ba…`, identical ordered
+diffIDs/entrypoint/user/env); pull by the remote version digest or tag works
+with an authenticated client. No private auth is required after the package
+visibility switch.
+
 ## Build / assembly
 
 - Source mode: `./source-builder.sh --fetch/--verify/--configure/--build/
