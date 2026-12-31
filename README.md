@@ -41,31 +41,36 @@ Git history, raw logs, keys, credentials, or volumes.
   OPENSSH, libssh2 deb verification, libgio format marker/UNC, OCI config/
   ordered diffIDs/canonical CA).
 
-## GHCR distribution (public-ready; final switch next)
+## GHCR distribution (public source; image packages private; visibility switch pending)
 
-- Dedicated private packages (old `libvirtualinput`/`wayland`/`archive`/`p22-web-stream` not reused):
+- Dedicated packages (private until the owner switches visibility; old
+  `libvirtualinput`/`wayland`/`archive`/`p22-web-stream` not reused):
   `ghcr.io/nohara-makoto/libvirtualinput-demo-main` and `...-web`.
 - Pushed existing rootfs without rebuild/labels: main digest
   `sha256:b9dda8e7… (remote/Packages)` (GitHub version id 1878735162, tag `cpu-20261231-ca`),
   MWS digest `sha256:57958393… (remote/Packages)` (version id 1878735780, tag
   `3.1.0-clean-8226545049`). Both packages are private with 1 active version
-  each (Packages API, read:packages token). Source repo/revision:
-  `nohara-makoto/libvirtualinput-demo-release` @ `8702f31…`.
+  each (Packages API, read:packages token). Anonymous pull is not available
+  yet; ordinary public readers cannot pull until the owner switches visibility
+  in the normal package settings. The source repo is public; source revision:
+  this root (see `git log`/commit history).
 - Label note: `podman commit --change LABEL` added a layer and env vars
   (ordered diffIDs/runtime fields changed), so it was rejected; skopeo/crane/
   regctl are not installed, so OCI source labels/annotations were not added.
   The source URL/revision is documented here and in QUICKSTART; the images keep
   their existing build labels (build_id/recipe/etc.) and the accepted rootfs.
 - Final publication/visibility and any public source root are the next gate
-  (this stage is private; no old package/source/raw published).
+  (the source repo is public; the two image packages remain private until the
+  owner switches them in the normal UI; no old package/source/raw published).
 
 
 Verified remote refs: the Packages/registry version digests `b9dda8e7…`/`57958393…`
 (and the tags) resolve to the same image as the local platform manifests
 `da0d5647…`/`01f17d14…` (config `6cac654d…`/`9150e2ba…`, identical ordered
 diffIDs/entrypoint/user/env); pull by the remote version digest or tag works
-with an authenticated client. No private auth is required after the package
-visibility switch.
+with an authenticated client only; no private auth is required after the
+package visibility switch, and anonymous pull is not demonstrated while the
+packages are private.
 
 ## Build / assembly
 

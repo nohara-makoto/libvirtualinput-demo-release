@@ -21,6 +21,9 @@ guide for them.
 > Authenticated viewers can pull with their own GHCR credentials
 > (`podman login ghcr.io`); do not copy credentials into this file. For the
 > local trial the same digests were run under `localhost/*` tags.
+>
+> The remote refs below were verified with an authenticated client only;
+> anonymous pull is not demonstrated while the packages are private.
 
 
 Verified remote refs: the Packages/registry version digests `b9dda8e7…`/`57958393…`
@@ -43,7 +46,7 @@ export PROJECT=lvi-public-demo
 
 ## 2) Start the isolated stack (non-root, CPU, loopback)
 
-From this directory:
+Default for a new host (default ports 18080/47990 must be free):
 
 ```sh
 ./launcher/run-demo-web.sh
@@ -56,7 +59,12 @@ publish stream/UDP ports or use host networking. Wait for `LVI_READY`; the
 launcher prints the main container name (`${PROJECT}-main` with the fixed
 PROJECT above) and the per-run cert setup.
 
-Optional login-only isolation (explicit ports required):
+The default ports 18080/47990 must be free. Changing `PROJECT` does not change
+the ports and does not resolve a port collision; use the optional alternate
+ports below for a co-existing run.
+
+Optional LOGIN_ONLY co-existing run (alternate ports, which must also be
+free; PROJECT is irrelevant to the ports):
 
 ```sh
 LOGIN_ONLY=1 LOGIN_MWS_PORT=18082 LOGIN_SUN_PORT=47992 ./launcher/run-demo-web.sh
@@ -103,6 +111,19 @@ run served 1280x720 H.264 (~59.97 fps) with decoded/non-silent audio. Stop via
 the launcher (exit/TERM) or the printed cleanup; it removes its own
 containers/volumes and leaves the originals untouched. To clean a leftover,
 remove only the `${PROJECT}-*` containers/volumes printed by the launcher.
+
+For the optional LOGIN_ONLY run above, use both alternate URLs in the pair
+command (do not mix default and alternate):
+
+```sh
+python3 launcher/quickstart-pair.py \
+  --mws http://127.0.0.1:18082 --sun https://127.0.0.1:47992 \
+  --sun-ca ./demo-ca.crt --user demo --password demo
+```
+
+The LOGIN_ONLY=1 + alternate-ports path was exercised to delivery by the
+existing real full CPU cycle harness; this docs-only correction adds no new
+live run and does not claim unverified launcher modes.
 
 ## Source-mode assembly (exact commands)
 
