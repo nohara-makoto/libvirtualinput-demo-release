@@ -8,8 +8,8 @@ do not use this guide for them.
 
 ## Fixed images (pull by digest)
 
-- Main: `ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0`
-- MWS: `ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f`
+- Main: `ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:b9dda8e72c9f9c08b0571509b829de170e955769114781330ebcdb8b2eb674c6`
+- MWS: `ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:579583935446db24a32215089402eb726242f38f3585d679a33478db0cbdb2b1`
 
 If the packages are private, authenticate once with your own GHCR credentials
 (`podman login ghcr.io`); do not copy credentials into this file. For the local
@@ -18,11 +18,11 @@ trial the same digests were run under `localhost/*` tags.
 ## 1) Pull and set the same GHCR full refs
 
 ```sh
-podman pull ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0
-podman pull ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f
+podman pull ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:b9dda8e72c9f9c08b0571509b829de170e955769114781330ebcdb8b2eb674c6
+podman pull ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:579583935446db24a32215089402eb726242f38f3585d679a33478db0cbdb2b1
 
-export MAIN_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0
-export MWS_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f
+export MAIN_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:b9dda8e72c9f9c08b0571509b829de170e955769114781330ebcdb8b2eb674c6
+export MWS_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:579583935446db24a32215089402eb726242f38f3585d679a33478db0cbdb2b1
 export PROJECT=lvi-public-demo
 ```
 
@@ -49,9 +49,11 @@ LOGIN_ONLY=1 LOGIN_MWS_PORT=18082 LOGIN_SUN_PORT=47992 ./launcher/run-demo-web.s
 
 ## 3) Set the initial demo admin (separate terminal)
 
-Use the actual main name printed/derived from the fixed PROJECT:
+Use the actual main name; re-export PROJECT in this terminal (or use the
+literal `${PROJECT}-main` from step 2):
 
 ```sh
+export PROJECT=lvi-public-demo
 podman exec "${PROJECT}-main" demo-setup.sh
 ```
 
@@ -104,15 +106,15 @@ preflight (no full build here):
 # after --build/--pristine for the components you source-built:
 export SOURCE_MANIFEST="$HOME/.cache/libvirtualinput/build/out/source-manifest.tsv"
 export SOURCE_MODE=1
-recipe/build-production.sh --check \
-  SUNSHINE_BUILD_DIR=/path/to/sunshine-build \
-  PUBLIC_CORE_TAR=/path/to/public-core.tar.gz \
-  BRIDGE=/path/to/source-bridge \
-  GAMETESTER=/path/to/source-gamepad_tester \
-  INPUTS=runtime \
-  BASE_MANIFEST=debian:trixie@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f \
-  BASE_CONFIG_ID=sha256:329938ef459e4c7ccaf8364ecc0ae8803253c31544bdf1396d22d2a188aecb2e \
-  OUT=/tmp/fresh-stage
+export SUNSHINE_BUILD_DIR=/path/to/sunshine-build
+export PUBLIC_CORE_TAR=/path/to/public-core.tar.gz
+export BRIDGE=/path/to/source-bridge
+export GAMETESTER=/path/to/source-gamepad_tester
+export INPUTS=runtime
+export BASE_MANIFEST=debian:trixie@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f
+export BASE_CONFIG_ID=sha256:329938ef459e4c7ccaf8364ecc0ae8803253c31544bdf1396d22d2a188aecb2e
+export OUT=/tmp/fresh-stage
+recipe/build-production.sh --check
 ```
 
 `SOURCE_MODE=1` verifies each manifest path's actual SHA/size and uses those

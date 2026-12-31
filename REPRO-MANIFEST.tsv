@@ -18,7 +18,7 @@ build_script	fetch-ca-certificates.sh	recipe/fetch-ca-certificates.sh	(see CLEAN
 build_script	wayland build.sh	runtime/wayland/build.sh	820db5b9a14346e2d5ee9248eeb6719d8069944d6142ecfa5b4c1f1b55fc0601	clean-layout bridge build; tracked inputs; optional ABI
 input	public_core_tar	runtime/wayland/inputs/libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz	0315c2665f381aeddf8ed4e8df04351ae2f5e2c6df2750118b954091a869f14d	1012819	assembly input; public core MPL-2.0
 input	public_core_source_tar	runtime/wayland/inputs/libvirtualinput-core-0.1.0-source.tar.gz	d69a649f4614bfab11a63c843f3d349c6bc400c9a7b4007e0206407773438175	523679	wayland build input; MPL-2.0
-input	internal_tools_tar	runtime/wayland/inputs/5c8acd8-tools-allowlist.tar.gz	e68cdbb7d13b7aed0042309b42ec604bb0da710c768083f3b8e1786232c9c620	400709	wayland build input; MPL-2.0
+input	internal_tools_tar	runtime/wayland/inputs/5c8acd8-tools-allowlist.tar.gz	e68cdbb7d13b7aed0042309b42ec604bb0da710c768083f3b8e1786232c9c620	17783	wayland build input; MPL-2.0
 input	bridge retained	accepted final reference build output	79243b11bf46c40a9d0c32579a1285f649189be573159a0dc03822778694a30b	40824	assembly input (fixed SHA)
 input	bridge clean build	runtime/wayland/build.sh --build output	80c2eff27c257dadbf28d389c5cc549a7f96d71f1d29253c97c830c3f54a3c93	40824	source mode (same size, different build root); not bit-identical
 input	gamepad_tester	runtime/gamepad_tester.c + runtime/gamepad-tester-build.txt	370ddf035bda4608781cd9e5c5c2338eebba7078dbf1e8fa923e4170a4d9c8de	41496	build output; SDL2/SDL2_ttf

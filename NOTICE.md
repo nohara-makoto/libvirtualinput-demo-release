@@ -56,7 +56,7 @@ ledger is the gate; header heuristics are supplementary.
 - The Wayland build tracks the necessary source archives under
   `runtime/wayland/inputs/`: public core source `d69a649f…`/523,679 B, public
   core binary `0315c266…`/1,012,819 B, and internal `5c8acd8` source
-  `3fd53b08…`/400,709 B. All are MPL-2.0 code/data (protocol XMLs are
+  `e68cdbb7…`/17,783 B (tools-only allowlist). All are MPL-2.0 code/data (protocol XMLs are
   wayland-protocols MIT); `runtime/wayland/build.sh` builds the bridge from
   them without fetching, and the optional ABI image is not required.
 - `tools/vinput_wayland.c` and the runtime tools are MPL-2.0; the Wayland

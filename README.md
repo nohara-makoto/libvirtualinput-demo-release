@@ -41,16 +41,16 @@ Git history, raw logs, keys, credentials, or volumes.
   OPENSSH, libssh2 deb verification, libgio format marker/UNC, OCI config/
   ordered diffIDs/canonical CA).
 
-## GHCR distribution (private stage, 2026-12-31)
+## GHCR distribution (public-ready; final switch next)
 
 - Dedicated private packages (old `libvirtualinput`/`wayland`/`archive`/`p22-web-stream` not reused):
   `ghcr.io/nohara-makoto/libvirtualinput-demo-main` and `...-web`.
 - Pushed existing rootfs without rebuild/labels: main digest
-  `sha256:da0d5647…` (GitHub version id 1878735162, tag `cpu-20261231-ca`),
-  MWS digest `sha256:01f17d14…` (version id 1878735780, tag
+  `sha256:b9dda8e7… (remote/Packages)` (GitHub version id 1878735162, tag `cpu-20261231-ca`),
+  MWS digest `sha256:57958393… (remote/Packages)` (version id 1878735780, tag
   `3.1.0-clean-8226545049`). Both packages are private with 1 active version
   each (Packages API, read:packages token). Source repo/revision:
-  `nohara-makoto/libvirtualinput-demo` @ `139828a…`.
+  `nohara-makoto/libvirtualinput-demo-release` @ `8702f31…`.
 - Label note: `podman commit --change LABEL` added a layer and env vars
   (ordered diffIDs/runtime fields changed), so it was rejected; skopeo/crane/
   regctl are not installed, so OCI source labels/annotations were not added.
