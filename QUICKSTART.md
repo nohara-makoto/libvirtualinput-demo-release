@@ -69,7 +69,10 @@ literal `${PROJECT}-main` from step 2):
 
 ```sh
 export PROJECT=lvi-public-demo
-podman exec "${PROJECT}-main" demo-setup.sh
+# Use the corrected HTTPS/CA helper from this checkout.  The image's built-in
+# demo-setup.sh may be the old HTTP-only version, so copy and run this one.
+podman cp launcher/demo-setup.sh "${PROJECT}-main:/tmp/demo-setup.sh"
+podman exec "${PROJECT}-main" sh /tmp/demo-setup.sh
 ```
 
 The MWS first login creates its own admin in its new volume. For the reviewed
