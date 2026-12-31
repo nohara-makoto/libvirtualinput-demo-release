@@ -113,9 +113,11 @@ static/mock/check steps.
 ## Mechanical manifest
 
 - `CLEAN-MANIFEST.sha256` lists every file (tracked/untracked, excluding `.git`
-  and the manifest itself) as `<mode>  <sha256>  <path>`; it has 70 entries.
-  Verification loop: every line's file exists, its mode and SHA256 match the
-  recorded values; the result is 0 mismatches (PASS). Regenerate the manifest
+  and the manifest itself) as `<git-mode>  <sha256>  <path>`; it has 71 entries.
+  Git modes are `100644`/`100755` (the executable bit is what git tracks).
+  Verification loop: every line's file exists, its SHA256 matches, and its
+  executable bit matches the recorded git mode (umask write bits such as 664/775
+  are ignored); the result is 0 mismatches (PASS). Regenerate the manifest
   if any tracked file changes.
 
 ## History / reference scan

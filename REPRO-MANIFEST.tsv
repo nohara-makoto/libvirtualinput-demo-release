@@ -28,6 +28,6 @@ input	canonical CA bundle	recipe/ca-certificates-canonical.crt	e9c7b63ee2623386e
 lock	packages-main.lock	recipe/packages-main.lock	fb1110ec0a146204fe5ae7df9e246d3e6cd20405168abf67c0d7905cc67f17e2	-	432 rows
 lock	packages-mws.lock	recipe/packages-mws.lock	aeb60ffb054c8e66dfb45144523d0bfb6dea98a9ac8fe8f8488b9041333964f9	-	78 rows (subset of main)
 lock	snapshot.sources	recipe/snapshot.sources	ebc55e259820e055e83332a966672a92c23087b1e84a7d535a580facdb52e91a	-	20261231 signed snapshot source table
-manifest	CLEAN-MANIFEST.sha256	CLEAN-MANIFEST.sha256	(see file)	-	70 entries; mode+sha256+path; 0 mismatches; full clean-root file manifest
+manifest	CLEAN-MANIFEST.sha256	CLEAN-MANIFEST.sha256	(see file)	-	71 entries; git mode 100644/100755 + sha256 + path; 0 mismatches; full clean-root file manifest
 output	lvh gamepad_adapter	source mode build	58f45d9be7d2ce5d90f08a1271ec51c2719f922ae6afc0f9d24f84d2eb9e2018	537320	MATCH retained/production
 output	Sunshine production	source/assembly	81c32f381206f1b054b94ec454ed4f33d53cb82270020147c6897d2bf2b42923	73738952	MATCH retained/production
