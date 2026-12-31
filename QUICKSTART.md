@@ -1,111 +1,160 @@
-# Quickstart — clean CPU demo (main + MWS), non-root Podman, loopback only
+# Public quickstart — clean CPU demo (main + MWS), non-root Podman, loopback only
 
-This directory is the clean source/recipe staging for the CPU demo. It is not
-a published image registry and does not replace the official images; use the
-fixed digest/tag refs below. No host root/apt, no wide listen, no demo start
-from this document (the reviewed trial was run separately and is recorded in
-the private staging).
+This root is the public-ready clean source/recipe staging. The published images
+are the fixed CPU digests below (no rebuild). Use a non-root Podman, loopback
+ports, and change the demo credentials for any real deployment. GPU/NVENC,
+strict input, and physical input are not measured in this CPU first release;
+do not use this guide for them.
 
-## Fixed images
+## Fixed images (pull by digest)
 
-- Main (public pull-by-digest): `ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0`
-  (local trial tag `localhost/libvirtualinput-desktop:clean-cpu-20261231-ca`, same digest/ID `6cac654d…`)
-- MWS (public pull-by-digest): `ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f`
-  (local trial tag `localhost/p22-web-stream:3.1.0-clean-8226545049`, same digest/ID `9150e2ba…`)
+- Main: `ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0`
+- MWS: `ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f`
 
-Pull the published digests directly (no local rebuild):
+If the packages are private, authenticate once with your own GHCR credentials
+(`podman login ghcr.io`); do not copy credentials into this file. For the local
+trial the same digests were run under `localhost/*` tags.
+
+## 1) Pull and set the same GHCR full refs
+
 ```sh
 podman pull ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0
 podman pull ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f
-```
-The GHCR packages are currently private; the local launcher defaults remain the
-`localhost:*` tags for the isolated trial (same digests, no rebuild).
 
-For a digest-pinned run, pass the full refs, e.g.:
-
-```sh
-export MAIN_IMAGE=localhost/libvirtualinput-desktop@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0
-export MWS_IMAGE=localhost/p22-web-stream@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f
+export MAIN_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0
+export MWS_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f
+export PROJECT=lvi-public-demo
 ```
 
-## Run (CPU, login-only or default loopback)
+## 2) Start the isolated stack (non-root, CPU, loopback)
 
 From this directory:
 
 ```sh
-# default: 127.0.0.1:18080 (MWS HTTP) and 127.0.0.1:47990 (Sunshine HTTPS)
 ./launcher/run-demo-web.sh
-
-# or login-only on alternate loopback ports (explicit ports required)
-LOGIN_ONLY=1 LOGIN_MWS_PORT=18082 LOGIN_SUN_PORT=47992 \
-  ./launcher/run-demo-web.sh
 ```
 
-The launcher is non-root (UID 1000/`vinput`), `cap-drop ALL`,
-`no-new-privileges`, CPU/libx264 only, new disposable volumes, loopback-only
-binds, and cleans up its containers/volumes on exit/TERM. It does not publish
-stream/UDP ports or use host networking. The main owns the shared netns; MWS
-joins it. The original `lvi-p22-cpu`/`lvi-p22-web` environment is not touched.
+The launcher uses UID 1000/`vinput`, `cap-drop ALL`, `no-new-privileges`,
+new disposable volumes, loopback-only binds (default 127.0.0.1:18080 MWS HTTP
+and 127.0.0.1:47990 Sunshine HTTPS), and cleans up on exit/TERM. It does not
+publish stream/UDP ports or use host networking. Wait for `LVI_READY`; the
+launcher prints the main container name (`${PROJECT}-main` with the fixed
+PROJECT above) and the per-run cert setup.
 
-After the main reaches `LVI_READY`, set the initial demo admin (changeable in
-the web UI):
+Optional login-only isolation (explicit ports required):
 
 ```sh
-podman exec <main-name> demo-setup.sh
+LOGIN_ONLY=1 LOGIN_MWS_PORT=18082 LOGIN_SUN_PORT=47992 ./launcher/run-demo-web.sh
 ```
 
-The MWS first login creates its own admin in its new volume. The launcher
-prints/uses the per-run public cert for the Sunshine HTTPS origin; use the
-normal CA bundle (the per-run cert is trusted via the launcher/CA setup). For
-the reviewed trial, the Sunshine per-run cert had `IP Address:127.0.0.1` and
-the MWS/Sunshine logins used `demo/demo` on the fresh volumes.
+## 3) Set the initial demo admin (separate terminal)
 
-## Pair / Desktop 720p / stream
-
-The reviewed CPU cycle used the real pair and the MWS web player:
+Use the actual main name printed/derived from the fixed PROJECT:
 
 ```sh
-# pair Sunshine with MWS (demo/demo), then open the MWS stream/Desktop app
+podman exec "${PROJECT}-main" demo-setup.sh
+```
+
+The MWS first login creates its own admin in its new volume. For the reviewed
+trial the credentials were `demo`/`demo` on fresh volumes; change them for any
+real deployment.
+
+## 4) Copy the actual demo certificate (verified path)
+
+The launcher mounts the main state volume at `/tmp/state` and
+`launcher/demo-cert.sh` writes the Sunshine leaf cert/key there:
+
+```sh
+podman cp "${PROJECT}-main:/tmp/state/cert" ./demo-ca.crt
+```
+
+(The key is `/tmp/state/pkey`, mode 0600, and stays in the container/state
+volume; do not copy the key.) The cert has `IP Address:127.0.0.1` and
+`DNS:localhost` SANs; the launcher adds the Sunshine HTTPS origin for the
+chosen port.
+
+## 5) Pair / open / stream / stop
+
+```sh
 python3 launcher/quickstart-pair.py \
   --mws http://127.0.0.1:18080 --sun https://127.0.0.1:47990 \
-  --sun-ca <per-run-cert> --user demo --password demo
+  --sun-ca ./demo-ca.crt --user demo --password demo
 ```
 
-The reviewed stream was 1280x720 H.264 (~60 fps) with decoded/non-silent audio.
-The launcher/quickstart do not expose a blanket stream publish; use the MWS web
-player/pair flow and the main's internal Sunshine ports. The per-run cert and
-the exact quickstart flags are in the trial record (private staging).
+Then open the MWS web player/Desktop app in the loopback UI. The reviewed CPU
+run served 1280x720 H.264 (~59.97 fps) with decoded/non-silent audio. Stop via
+the launcher (exit/TERM) or the printed cleanup; it removes its own
+containers/volumes and leaves the originals untouched. To clean a leftover,
+remove only the `${PROJECT}-*` containers/volumes printed by the launcher.
 
-## Stop / cleanup
+## Source-mode assembly (exact commands)
 
-The launcher removes its own containers/volumes on exit/TERM and verifies the
-originals are untouched. To clean a leftover trial explicitly, remove only the
-trial project names/volumes printed by the launcher; do not remove the original
-`lvi-p22-cpu`/`lvi-p22-web` containers/volumes. In the reviewed trial, cleanup
-was complete with original stop/start=0 and no leftovers.
+Fixed-SHA assembly (distributed default) uses the pinned production inputs:
 
-## Operational notes / known gaps
+```sh
+./source-builder.sh --verify
+./source-builder.sh --assembly file-verify
+```
 
-- Change the demo/MWS credentials for any real deployment; `demo/demo` is the
-  reviewed trial default on fresh volumes.
-- This is the CPU first release. GPU/NVENC, strict input, and P22 full-scope
-  items are known gaps/separate trials; the launcher supports explicit GPU
-  profiles only with the required image/crun/device and does not silently fall
-  back to CPU.
-- The MWS image is the clean 3.1.0 build; rebuilding it uses
-  `recipe/verify-mws-release.sh` + `recipe/build-mws-image.sh` with the pinned
-  release SHA/78-lock definition (not this quickstart).
-- The reviewed trial was a single attempt with bounded cleanup; this
-  quickstart does not start a demo by itself.
+Source mode (independently built inputs; not the distributed digest) requires
+an explicit manifest and `SOURCE_MODE=1`. Generate/build the components, then
+preflight (no full build here):
 
-## Verification performed for this clean root
+```sh
+# after --build/--pristine for the components you source-built:
+export SOURCE_MANIFEST="$HOME/.cache/libvirtualinput/build/out/source-manifest.tsv"
+export SOURCE_MODE=1
+recipe/build-production.sh --check \
+  SUNSHINE_BUILD_DIR=/path/to/sunshine-build \
+  PUBLIC_CORE_TAR=/path/to/public-core.tar.gz \
+  BRIDGE=/path/to/source-bridge \
+  GAMETESTER=/path/to/source-gamepad_tester \
+  INPUTS=runtime \
+  BASE_MANIFEST=debian:trixie@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f \
+  BASE_CONFIG_ID=sha256:329938ef459e4c7ccaf8364ecc0ae8803253c31544bdf1396d22d2a188aecb2e \
+  OUT=/tmp/fresh-stage
+```
 
-- `launcher/run-demo-web.sh`, `demo-setup.sh`, `demo-cert.sh`,
-  `verify-mws-release.sh`, `recipe/*.sh`: `bash -n` PASS.
-- `launcher/quickstart-*.py`: `py_compile` PASS.
-- Mock harness (fake podman/launcher, no real containers): 29/29 PASS.
-- Clean recipe `build-production.sh --check` with the existing inputs/locks/
-  snapshot: PASS (no build started).
-- `source-builder.sh --verify`: PASS (pins/patches/sources/build outputs/clean
-  recipe locks/snapshot).
-- No same-rootfs CPU restart was performed for these static/mock checks.
+`SOURCE_MODE=1` verifies each manifest path's actual SHA/size and uses those
+source-built values for Sunshine/bridge/gamepad_tester; the fixed-SHA mode
+(`SOURCE_MODE=0`/unset) rejects a different bridge SHA and remains the
+distributed assembly. Source-mode hashes are not substituted into the fixed
+distribution digest. The fixed inputs (public core tar, desktop, INPUTS, locks,
+snapshot, CA) stay pinned; the Sunshine/bridge/gamepad rows are the
+self-generated ones. Build dependencies/assets: the recipes and
+`runtime/wayland/build.sh` document the required toolchain/deps and the public
+core/internal source tarballs; MWS uses the official v3.1.0 archive + 78-lock
+(`recipe/verify-mws-lock.sh`, diff 0).
+
+## Acquisition / licenses
+
+- Public core v0.1.0: MPL-2.0; source `d69a649f…`/523,679 B and binary
+  `0315c266…`/1,012,819 B are tracked under `runtime/wayland/inputs/`.
+- Internal tools: tools-only allowlist `e68cdbb7…`/17,783 B (8 members; no
+  logs/certs/keys). The old full candidate with logs/certs is not distributed.
+- Sunshine: GPL-3.0, pin `30662b32…`/tree `8c2157f…` + `patches/p13b/…`
+  (22,210 B); production binary `81c32f38…` is a self-patched build, not an
+  official release. libvirtualhid: MIT core + SAL boundary, pin
+  `bef56ce…`/tree `c4c4eac…` + `patches/p13a/…` (3,449 B).
+- MWS v3.1.0: official archive `58340917…`/10,074,616 B, web-server
+  `c258062f…`/26,617,984 B, 78-package lock; Rust/npm locks in
+  `mws-source-bundle/`. See `NOTICE.md`, `docs/FILE-LICENSES.md`,
+  `REPRO-MANIFEST.tsv`, and `CLEAN-MANIFEST.sha256` for per-file/source
+  classification and acquisition paths.
+
+## Public evidence summary (CPU first release)
+
+Login/CA/protected/unauth, pair/apps, 1280x720 H.264 ~59.97 fps/902 delta,
+decoded non-silent audio, cleanup complete, originals stop/start 0 — recorded
+in the private acceptance evidence; this root carries the public-safe summary,
+not raw logs. Source revision for the published images is this new root commit;
+the external distribution manifest/README commit link handles the reference,
+and the image itself is unchanged.
+
+## Known gaps / safety
+
+- CPU first release only: GPU/NVENC, strict input, and physical input are not
+  measured; do not assume them.
+- Loopback-only; change `demo`/`demo` and any deployed credentials.
+- The MWS/web images are the fixed digests above; do not relabel/rebuild and
+  expect the same digest. No old private packages/source/raw are published.
