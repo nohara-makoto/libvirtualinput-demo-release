@@ -1,37 +1,29 @@
 # Public quickstart — clean CPU demo (main + MWS), non-root Podman, loopback only
 
 This root is the public clean source/recipe staging. The container images are
-the fixed CPU digests below (no rebuild); their GHCR visibility is still
-pending (see below). Use a non-root Podman, loopback ports, and change the
-demo credentials for any real deployment. GPU/NVENC, strict input, and
-physical input are not measured in this CPU first release; do not use this
-guide for them.
+the fixed CPU digests below (no rebuild), now public. Use a non-root Podman,
+loopback ports, and change the demo credentials for any real deployment. GPU/NVENC,
+strict input, and physical input are not measured in this CPU first release;
+do not use this guide for them.
 
 ## Fixed images (pull by digest)
 
 - Main: `ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:b9dda8e72c9f9c08b0571509b829de170e955769114781330ebcdb8b2eb674c6`
 - MWS: `ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:579583935446db24a32215089402eb726242f38f3585d679a33478db0cbdb2b1`
 
-> **Current public state:** this source root is public; the two GHCR image
-> packages are still private. Ordinary public readers cannot pull the images
-> until the owner switches their visibility (owner-only UI action). Container
-> downloads are awaiting that visibility confirmation; anonymous pull is not
-> yet demonstrated. The fixed source/recipe content is public.
+> **Public status:** the source root and both GHCR image packages are public.
+> Anonymous pull-by-digest/tag was verified for both packages; the pulled
+> images match the accepted local images (same IDs/config/ordered diffIDs).
+> No private login is required.
 >
-> Authenticated viewers can pull with their own GHCR credentials
-> (`podman login ghcr.io`); do not copy credentials into this file. For the
-> local trial the same digests were run under `localhost/*` tags.
->
-> The remote refs below were verified with an authenticated client only;
-> anonymous pull is not demonstrated while the packages are private.
+> For the local trial the same digests were run under `localhost/*` tags.
 
 
 Verified remote refs: the Packages/registry version digests `b9dda8e7…`/`57958393…`
 (and the tags) resolve to the same image as the local platform manifests
 `da0d5647…`/`01f17d14…` (config `6cac654d…`/`9150e2ba…`, identical ordered
-diffIDs/entrypoint/user/env); pull by the remote version digest or tag works
-with an authenticated client; no private auth is required after the package
-visibility switch.
+diffIDs/entrypoint/user/env); anonymous pull by the remote version digest or
+tag works, with no private auth.
 
 ## 1) Pull and set the same GHCR full refs
 
