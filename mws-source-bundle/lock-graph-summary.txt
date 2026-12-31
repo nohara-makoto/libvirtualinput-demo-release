@@ -1,0 +1,26 @@
+MWS v3.1.0 lock graph extraction summary
+=========================================
+
+Sources (pinned commits):
+- server app build: moonlight-web-stream a3c4e21b3b90d97890137d27f44be3b49c52e33b
+  Cargo.lock (396 entries; 395 with source, 387 with checksum)
+  cargo metadata --locked: 366 packages / 1 workspace member
+  Its Cargo.toml pins the moonlight-common git dependency at
+  990f6005548300715b5b947c83ce6ea20498a1ee (MCR repo; that repo's own
+  Cargo.lock has 282 entries, a dependency lock, not the 366-row app graph).
+- frontend/bindings: moonlight-common-rust 23bbe19d3bb760a5c659bfc9e0db16747beac878
+  Cargo.lock (284 entries; 280 with source/checksum)
+  cargo metadata --locked: 238 packages / 4 workspace members
+
+The metadata graph is the default build graph (366/238 rows). The Cargo.lock
+also contains target/optional-only entries not in the default metadata graph
+(30 server / 46 frontend), recorded separately as *-lock-only.tsv. The union
+is the full Cargo.lock entry set (396/284).
+
+Columns: name, version, source, checksum, license, manifest, graph.
+- source/checksum come from Cargo.lock (cargo metadata does not carry checksums).
+- license/manifest come from cargo metadata; manifest is workspace-relative for
+  path members and registry/src/<name>-<version>/Cargo.toml for registry crates.
+- No absolute local paths, no monolithic metadata JSON, no secrets.
+- 9 server / 4 frontend metadata rows have no checksum (workspace/path deps);
+  1 frontend metadata row has no license (recorded empty).

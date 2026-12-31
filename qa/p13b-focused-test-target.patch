@@ -1,0 +1,39 @@
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index caeafd57..5ae313f8 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -325,3 +325,34 @@ endif ()
+ # Exercise the same negotiation implementation used by the client transport.
+ target_sources(${PROJECT_NAME} PRIVATE
+         "${moonlight-common-c_SOURCE_DIR}/src/VideoFormats.c")
++
++# Independent focused P13b regression target (QA only): production sources +
++# the P13b virtualhid input test file + gtest main.  It intentionally excludes
++# unrelated test TUs (e.g. UPnP/VA-compat) that need additional dev headers,
++# so the focused regression does not depend on them.  The full test_sunshine
++# target remains NOT RUN for this focused result; this is not a full PASS.
++# Explicit focused production TU set: all production sources except the
++# unrelated UPnP/VA-compat TUs that need miniupnpc/va headers not used by the
++# P13b asserts.  The actual P13b conversion TU
++# (src/platform/virtualhid_input.cpp) and its config/globals dependencies are
++# included; no stub/reimplementation.  If the linker requires an excluded TU
++# symbol, the focused target is infeasible without the official headers and
++# must be reported (not silently stubbed).
++set(FOCUSED_P13B_PRODUCTION_SOURCES ${SUNSHINE_SOURCES})
++list(REMOVE_ITEM FOCUSED_P13B_PRODUCTION_SOURCES
++        ${CMAKE_SOURCE_DIR}/src/upnp.cpp
++        ${CMAKE_SOURCE_DIR}/src/platform/linux/vaapi.cpp
++        ${CMAKE_SOURCE_DIR}/src/platform/linux/vaapi_compat.cpp)
++add_executable(test_sunshine_p13b_focused
++        ${CMAKE_SOURCE_DIR}/tests/unit/platform/test_virtualhid_input.cpp
++        ${CMAKE_SOURCE_DIR}/tests/tests_main.cpp
++        ${FOCUSED_P13B_PRODUCTION_SOURCES})
++target_include_directories(test_sunshine_p13b_focused BEFORE PRIVATE
++        "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/tests")
++target_compile_definitions(test_sunshine_p13b_focused PUBLIC
++        ${SUNSHINE_DEFINITIONS} ${TEST_DEFINITIONS})
++target_compile_options(test_sunshine_p13b_focused PRIVATE
++        $<$<COMPILE_LANGUAGE:CXX>:${SUNSHINE_COMPILE_OPTIONS}>;
++        $<$<COMPILE_LANGUAGE:CUDA>:${SUNSHINE_COMPILE_OPTIONS_CUDA};-std=c++17>)
++target_link_libraries(test_sunshine_p13b_focused ${TEST_LINK_LIBRARIES})
++add_dependencies(test_sunshine_p13b_focused sync_locale_files)

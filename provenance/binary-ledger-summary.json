@@ -1,0 +1,20 @@
+{
+  "rows": 510,
+  "unmatched": 0,
+  "verified": 510,
+  "indexes": {
+    "main-amd64": 476,
+    "security-amd64-byhash": 30,
+    "main-i386": 3,
+    "security-i386": 1
+  },
+  "methods": {
+    "exact-package-version-arch": 510
+  },
+  "i386": [
+    "gcc-14-base:i386",
+    "libc6:i386",
+    "libgcc-s1:i386",
+    "libstdc++6:i386"
+  ]
+}

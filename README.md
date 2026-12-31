@@ -1,0 +1,106 @@
+# libvirtualinput-demo — clean source/recipe/build staging
+
+Clean, owner-managed staging for the CPU demo candidate: source/patch/recipe/
+runtime inputs, the MWS source closure, public provenance data, licenses/notices,
+and reproduction/verification manifests. This is the public-equivalent clean
+root used for the CPU first release; publication/visibility is a separate gate.
+
+This root is self-contained for the recipes/build definitions: it includes the
+432/78 apt locks and snapshot, the MWS build definition (official release
+fetch/verify + 78-lock Containerfile), the gamepad tester C source/build
+recipe, the Wayland bridge source/build definition, the official launcher and
+quickstart scripts, corrected fixed-CPU build scripts, and the standalone
+source/binary builder. It does not bundle huge dependency tarballs, old private
+Git history, raw logs, keys, credentials, or volumes.
+
+## Contents
+
+- `source-builder.sh` — standalone fixed-pin builder: `--fetch/--verify/
+  --configure/--build/--manifest/--assembly [file-verify|--run]/--pristine`.
+- `patches/` — P13a/P13b production patches; `qa/` — QA-only test target.
+- `recipe/` — clean rootless main build (`build-production.sh`,
+  `Containerfile.main`), CA fetch/canonical bundle, `packages-main.lock`
+  (432), `packages-mws.lock` (78), `snapshot.sources`, and the MWS build
+  definition (`Containerfile.mws`, `build-mws-image.sh`,
+  `verify-mws-release.sh` with the official v3.1.0 release SHA/78-lock path).
+- `runtime/` — own runtime scripts/configs, `gamepad_tester.c` + build
+  reference, `vinput_wayland.c` + `wayland/build.sh`/README, and the unified
+  runtime scripts.
+- `launcher/` — the official CPU demo launcher, demo setup/cert, quickstart
+  pair/verify/URL helpers, and MWS release verification; `QUICKSTART.md` is
+  the user quickstart (fixed digests/tags, non-root Podman, loopback HTTP /
+  normal CA HTTPS, first demo/demo, pair, Desktop 720p, stop/cleanup,
+  credential change, GPU/strict gaps).
+- `mws-source-bundle/` — MWS fetch/lock graphs/source manifest/build control/
+  verify/CI.
+- `provenance/` — Debian 20261231 source table, binary ledger summary/full
+  ledger (public data).
+- `licenses/`, `NOTICE.md`, `docs/FILE-LICENSES.md` — license texts/notices/
+  per-file mapping and source acquisition.
+- `HYGIENE-NOTES.md` — saved-OCI hygiene addendum (generic PKCS#8/ENCRYPTED/
+  OPENSSH, libssh2 deb verification, libgio format marker/UNC, OCI config/
+  ordered diffIDs/canonical CA).
+
+## GHCR distribution (private stage, 2026-12-31)
+
+- Dedicated private packages (old `libvirtualinput`/`wayland`/`archive`/`p22-web-stream` not reused):
+  `ghcr.io/nohara-makoto/libvirtualinput-demo-main` and `...-web`.
+- Pushed existing rootfs without rebuild/labels: main digest
+  `sha256:da0d5647…` (GitHub version id 1878735162, tag `cpu-20261231-ca`),
+  MWS digest `sha256:01f17d14…` (version id 1878735780, tag
+  `3.1.0-clean-8226545049`). Both packages are private with 1 active version
+  each (Packages API, read:packages token). Source repo/revision:
+  `nohara-makoto/libvirtualinput-demo` @ `139828a…`.
+- Label note: `podman commit --change LABEL` added a layer and env vars
+  (ordered diffIDs/runtime fields changed), so it was rejected; skopeo/crane/
+  regctl are not installed, so OCI source labels/annotations were not added.
+  The source URL/revision is documented here and in QUICKSTART; the images keep
+  their existing build labels (build_id/recipe/etc.) and the accepted rootfs.
+- Final publication/visibility and any public source root are the next gate
+  (this stage is private; no old package/source/raw published).
+
+## Build / assembly
+
+- Source mode: `./source-builder.sh --fetch/--verify/--configure/--build/
+  --manifest` and `--pristine [lvh|sunshine|all]`. It clones the official
+  pinned sources, checks patches/pins/trees, configures/builds the production
+  targets (`gamepad_adapter`, `sunshine`), and writes a self-generated manifest.
+  Source-mode hashes may differ from the pinned production binary; assembly does
+  not substitute them.
+- Assembly: `./source-builder.sh --assembly [file-verify|--run]` file-verifies
+  the clean recipe locks/snapshot/official production SHAs and runs
+  `recipe/build-production.sh --check` (or `--build` with `--run` and the pinned
+  env inputs). The clean recipe assembles from the pinned base/signed snapshot
+  delta/verified inputs, with no old-image COPY and no host trust bundle.
+- The clean recipe does not claim bit-identical source rebuilds; assembly uses
+  the verified official production asset SHA. `COMMIT`/`BUILD_VERSION` are
+  assembly text unless a real source build is promoted (known limitation; no
+  fake version).
+- The earlier full-default test rebuild that was OOM-killed was an
+  environment/target-selection issue; the builder builds only the production
+  targets (`gamepad_adapter`, `sunshine`).
+
+## Verification performed
+
+- `source-builder.sh --verify`: PASS (patch SHA/size, lvh git pin/tree,
+  Sunshine plain source/patch, retained/build outputs MATCH, clean recipe
+  locks/snapshot present).
+- Clean recipe `build-production.sh --check` with the existing inputs: PASS
+  (Sunshine/public core/bridge/gamepad/desktop SHAs, locks 432/78, base/delta,
+  canonical CA, no build started).
+- Launcher/runtime/recipe shell `bash -n` and Python `py_compile`: PASS.
+- Mock harness (fake podman/launcher, no real containers): 29/29 PASS.
+- A real CPU acceptance trial was performed separately (private record); this
+  clean-root verification is static/mock/check-only and does not restart the
+  same rootfs.
+
+## Source retrieval / licenses
+
+Sources are fetched from official upstream commits/URLs (see `NOTICE.md`,
+`docs/FILE-LICENSES.md`, and `REPRO-MANIFEST.tsv`); no huge dependencies are
+copied. The actual NOTICE/source ledger is the license gate; the header
+heuristic is supplementary. GPL/Apache/LGPL corresponding-source acquisition
+uses the upstream commits/codeload/release archives plus the included patches;
+the necessary source archives are upstream artifacts, not vendored here. This
+root is ready for the public-ready/visibility gate; final OCI publication and
+third-party anonymous pull/source-link confirmation are separate.

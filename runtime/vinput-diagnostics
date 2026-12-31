@@ -1,0 +1,63 @@
+#!/bin/sh
+# SPDX-License-Identifier: MPL-2.0
+# vinput-diagnostics-unified — read-only status dump for the unified image.
+# Deliberately does not print sunshine.conf, state JSON, certificates, or keys.
+set -u
+export HOME="${HOME:-/tmp/wlhome}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/wlhome/xdg}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-/tmp/state}"
+if [ -z "${WAYLAND_DISPLAY:-}" ] || [ ! -S "$XDG_RUNTIME_DIR/${WAYLAND_DISPLAY:-none}" ]; then
+    for f in "$XDG_RUNTIME_DIR"/wayland-*; do
+        case "$f" in *.lock) continue;; esac
+        if [ -S "$f" ]; then WAYLAND_DISPLAY="${f##*/}"; export WAYLAND_DISPLAY; break; fi
+    done
+fi
+export VINPUT_SOCKET="${VINPUT_SOCKET:-$XDG_RUNTIME_DIR/control.sock}"
+V="${VINPUT_PREFIX:-/opt/libvirtualinput}/current"
+[ -x "$V/bin/vinputd" ] || V="${VINPUT_PREFIX:-/opt/libvirtualinput}"
+
+echo "===== vinput-diagnostics-unified $(date -u +%FT%TZ) ====="
+echo "--- build/image"
+echo "build commit: $(cat /usr/local/share/vinput-build-commit 2>/dev/null || echo unknown)"
+echo "sunshine expected sha: $(cat /usr/local/share/unified-sunshine-expected-sha 2>/dev/null || echo unknown)"
+echo "sunshine actual sha:   $(sha256sum /usr/bin/sunshine 2>/dev/null | awk '{print $1}')"
+echo "tester sha256:         $(sha256sum /usr/local/bin/gamepad_tester 2>/dev/null | awk '{print $1}')"
+echo "--- mode/attempt"
+echo "LVI_ACCELERATION=${LVI_ACCELERATION:-unset} LVI_MODE=${LVI_MODE:-unset} LVI_ENCODER=${LVI_ENCODER:-unset}"
+[ -f "$XDG_STATE_HOME/ready" ] && { echo "ready:"; sed 's/^/  /' "$XDG_STATE_HOME/ready"; }
+[ -f "$XDG_STATE_HOME/fallback" ] && { echo "fallback:"; sed 's/^/  /' "$XDG_STATE_HOME/fallback"; }
+[ -f "$XDG_STATE_HOME/failure" ] && { echo "failure:"; sed 's/^/  /' "$XDG_STATE_HOME/failure"; }
+echo "--- compositor"
+labwc --version 2>&1 | head -1
+echo "wayland socket: ${WAYLAND_DISPLAY:-none} running=$(pgrep -x labwc >/dev/null && echo yes || echo NO)"
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    wayland-info 2>/dev/null | grep -E "interface: '(zwlr_screencopy_manager_v1|zwp_linux_dmabuf_v1|wl_shm|zwp_virtual_keyboard_v1|zwlr_virtual_pointer_v1)'" | sort -u || true
+fi
+echo "--- gpu/devices/preflight"
+for d in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/dri/card0 /dev/dri/renderD128; do
+    if [ -e "$d" ]; then echo "present: $d"; else echo "absent:  $d"; fi
+done
+if [ -x /usr/local/bin/gpu-preflight ]; then
+    /usr/local/bin/gpu-preflight --mode auto --wayland 2>&1 | sed 's/^/  /' || true
+fi
+echo "--- sunshine"
+grep -E 'Found (H\.264|HEVC) encoder:|Creating encoder \[|Resolution:|SHM capture not implemented' \
+    "$XDG_STATE_HOME/sunshine.log" 2>/dev/null | tail -20 || true
+echo "encoder conf: $(grep -E '^encoder' "$XDG_STATE_HOME/sunshine.conf" 2>/dev/null)"
+echo "capture conf: $(grep -E '^capture' "$XDG_STATE_HOME/sunshine.conf" 2>/dev/null)"
+echo "icc_buffer env: $(tr '\0' '\n' </proc/$(pgrep -x sunshine | head -1)/environ 2>/dev/null | grep '^SUNSHINE_ICC_BUFFER=' || echo 'unset')"
+echo "--- libvirtualinput"
+echo "vinputd running: $(pgrep -x vinputd >/dev/null && echo yes || echo NO)"
+echo "bridge running: $(pgrep -x vinput-wayland >/dev/null && echo yes || echo NO)"
+"$V/bin/vinputctl" --socket "$VINPUT_SOCKET" persist list 2>/dev/null || echo "persist list unavailable"
+echo "--- audio"
+pactl info 2>/dev/null | grep -E 'Server Name|Default Sink|Default Source' || echo "pulse server unreachable"
+pactl list short sinks 2>/dev/null || true
+echo "--- processes"
+ps -eo comm 2>/dev/null | grep -E '^(labwc|vinput-wayland|vinputd|sunshine|pipewire|wireplumber|pipewire-pulse)$' | sort | uniq -c || true
+echo "--- sockets"
+ss -tlnp 2>/dev/null | grep -E ':47984|:47989|:47990|:48010' | head -8 || true
+ls "$XDG_RUNTIME_DIR" 2>/dev/null | head -12 || true
+echo "--- recent errors"
+grep -iE 'error|failed|segfault' "$XDG_STATE_HOME/sunshine.log" "$HOME/labwc.log" "$HOME/bridge.log" 2>/dev/null | tail -8 || true
+echo "===== end ====="

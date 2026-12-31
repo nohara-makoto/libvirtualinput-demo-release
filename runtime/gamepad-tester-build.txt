@@ -1,0 +1,30 @@
+gamepad_tester build reference (source-only; not built here)
+- Source (own repo, MPL-2.0): tests/tools/gamepad_tester.c
+  - last commit touching the file: aee9ac92ebc16cb55f9758bcd95da35399fe2415
+  - git blob SHA: 155570e8b2a9830f0fef5924f76ba96f8c1fe344
+  - SHA256: 6da83f25d8bde6f702e4e4da57cf706b451628a01e1a9293d2fe8c922e6f72f8
+  - size: 29,446 B; mode 0644
+  - copied to inputs/gamepad_tester.c (recorded in BUILD-SOURCES.tsv).
+- Canonical build definition in the repo:
+  - CMakeLists.txt:504-506 adds executable gamepad_tester from
+    tests/tools/gamepad_tester.c with SDL2/SDL2_ttf includes/libs and m.
+    CMakeLists.txt SHA256: 8851b2bd6cb6548a16e4f4c40be6abc70144c8003ec9148ffbf32560ac6df39a.
+  - examples/oci/build-unified.sh:92-98 installs cmake/ninja/gcc/pkg-config/
+    libsdl2-dev/libsdl2-ttf-dev, runs
+    cmake -S /src -B /tmp/build -G Ninja -DCMAKE_BUILD_TYPE=Release,
+    cmake --build /tmp/build --target gamepad_tester, and
+    install -m 0755 /tmp/build/gamepad_tester /out/gamepad_tester.
+    build-unified.sh SHA256: 60d262ea4d6f01374c458a5c5d3e5e99a1f95f1f27579a3a52bcd0616c9de2d8.
+- Local build state (this unit): SDL2 2.32.4 dev is present
+  (pkg-config sdl2 OK; /usr/include/SDL2/SDL.h), but SDL2_ttf dev is NOT:
+  pkg-config sdl2ttf fails ("Package sdl2ttf was not found"), and
+  /usr/include/SDL2/SDL_ttf.h / libSDL2_ttf* are absent; libsdl2-ttf-dev
+  is not installed. Per the review, no build was attempted (no external
+  fetch/apt/pull); the concrete blocker is the missing SDL2_ttf dev
+  package/headers. No ELF/size/BuildID/SHA/NEEDED was generated, so the
+  old fc897c34.../40,808 B binary is not claimed to match or differ.
+- The c/f binary fc897c34c8762dfad21f1529c95b31bcabaa4632e7629213ecce49759bc059da
+  / 40,808 B is a not-bundled record; its exact source revision mapping is
+  not proven by the c build-info. The source commit/blob/SHA above are the
+  current repo source, recorded separately.
+- No GUI execution, CPU/GPU stack startup, or binary bundling.

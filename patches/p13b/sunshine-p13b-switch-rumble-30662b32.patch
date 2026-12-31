@@ -1,0 +1,436 @@
+diff --git a/src/config.cpp b/src/config.cpp
+index b2a671e..73db91f 100644
+--- a/src/config.cpp
++++ b/src/config.cpp
+@@ -858,6 +858,7 @@ namespace config {
+     true,  // client gamepads with motion events use PlayStation-style emulation
+     true,  // client gamepads with touchpads use PlayStation-style emulation
+     true,  // virtualhid_randomize_mac
++    "frequency_bands",  // switch_rumble_mode
+ 
+     true,  // keyboard enabled
+     false,  // key_rightalt_to_key_win
+@@ -1974,6 +1975,10 @@ namespace config {
+     bool_f(vars, "motion_as_ds4", input.motion_as_ds4);
+     bool_f(vars, "touchpad_as_ds4", input.touchpad_as_ds4);
+     bool_f(vars, "virtualhid_randomize_mac", input.virtualhid_randomize_mac);
++    string_restricted_f(vars, "switch_rumble_mode", input.switch_rumble_mode, {
++                                                                             SWITCH_RUMBLE_MODE_FREQUENCY_BANDS,
++                                                                             SWITCH_RUMBLE_MODE_EVDEV_LEGACY,
++                                                                           });
+ 
+     bool_f(vars, "mouse", input.mouse);
+     bool_f(vars, "keyboard", input.keyboard);
+diff --git a/src/config.h b/src/config.h
+index d426b48..021d3fb 100644
+--- a/src/config.h
++++ b/src/config.h
+@@ -42,6 +42,8 @@ namespace config {
+   inline constexpr std::string_view GAMEPAD_DRIVER_ALL = "all";  ///< Allow every available Windows virtual gamepad driver.
+   inline constexpr std::string_view GAMEPAD_DRIVER_VIRTUALHID = "virtualhid";  ///< Use Virtual HID Broker for gamepads on Windows or macOS.
+   inline constexpr std::string_view GAMEPAD_DRIVER_VIGEMBUS = "vigembus";  ///< Allow only ViGEmBus for Windows gamepads.
++  inline constexpr std::string_view SWITCH_RUMBLE_MODE_FREQUENCY_BANDS = "frequency_bands";  ///< Forward Switch rumble as per-band low/high (default).
++  inline constexpr std::string_view SWITCH_RUMBLE_MODE_EVDEV_LEGACY = "evdev_legacy";  ///< Forward Switch rumble as per-side left/right motors (Linux evdev compat).
+   inline constexpr std::string_view GAMEPAD_DRIVER_NONE = "none";  ///< Disable virtual gamepads on Windows and macOS.
+ 
+   // track modified config options
+@@ -314,6 +316,7 @@ namespace config {
+     bool motion_as_ds4;  ///< Prefer PlayStation-style emulation for client gamepads with motion controls.
+     bool touchpad_as_ds4;  ///< Prefer PlayStation-style emulation for client gamepads with touchpad input.
+     bool virtualhid_randomize_mac;  ///< Randomize the libvirtualhid virtual controller MAC address.
++    std::string switch_rumble_mode;  ///< Switch Pro rumble forwarding mode ("frequency_bands" or "evdev_legacy").
+ 
+     bool keyboard;  ///< Enable keyboard input from clients.
+     bool key_rightalt_to_key_win;  ///< Map the client Right Alt key to the Windows key.
+diff --git a/src/platform/virtualhid_input.cpp b/src/platform/virtualhid_input.cpp
+index 050e3f5..61c1dea 100644
+--- a/src/platform/virtualhid_input.cpp
++++ b/src/platform/virtualhid_input.cpp
+@@ -38,6 +38,9 @@ namespace platf::virtualhid {
+     feedback_queue_t feedback_queue;  ///< Feedback queue for client output events.
+     std::array<std::optional<std::uint32_t>, 2> touch_ids;  ///< Client touch IDs assigned to libvirtualhid slots.
+     std::uint8_t client_relative_index = 0;  ///< Client-relative controller index.
++    lvh::GamepadProfileKind gamepad_kind = lvh::GamepadProfileKind::generic;  ///< Profile kind of the allocated virtual gamepad.
++    bool switch_rumble_evdev_compat = false;  ///< Whether Switch rumble is forwarded as per-side left/right motors (Linux evdev compat mode).
++    bool has_warned_undecodable_rumble = false;  ///< Whether an undecodable Switch rumble report has already been logged for this gamepad.
+     bool has_last_rumble = false;  ///< Whether last rumble values are valid.
+     std::uint16_t last_low_frequency_rumble = 0;  ///< Last low-frequency rumble value.
+     std::uint16_t last_high_frequency_rumble = 0;  ///< Last high-frequency rumble value.
+@@ -434,14 +437,37 @@ namespace platf::virtualhid {
+       std::lock_guard lock {gamepad->feedback_mutex};
+       switch (output.kind) {
+         case lvh::GamepadOutputKind::rumble:
+-          if (gamepad->has_last_rumble && gamepad->last_low_frequency_rumble == output.low_frequency_rumble && gamepad->last_high_frequency_rumble == output.high_frequency_rumble) {
+-            return;
++          {
++            // Values forwarded to the client in the low/high slots of the
++            // Moonlight rumble packet: per-band low/high strengths in the
++            // default mode, per-side left/right motor strengths in Linux
++            // evdev compat mode.
++            auto forwarded_low = output.low_frequency_rumble;
++            auto forwarded_high = output.high_frequency_rumble;
++#ifdef __linux__
++            if (gamepad->switch_rumble_evdev_compat) {
++              if (const auto components = lvh::reports::decode_switch_rumble_components(output.raw_report)) {
++                const auto motors = lvh::reports::legacy_convert(*components);
++                forwarded_low = motors.left;
++                forwarded_high = motors.right;
++              } else if (!gamepad->has_warned_undecodable_rumble) {
++                // Log only once per gamepad so a stream of undecodable
++                // reports cannot flood the log; forwarding still falls
++                // back to the existing low/high values below.
++                gamepad->has_warned_undecodable_rumble = true;
++                BOOST_LOG(warning) << "Unable to decode Switch rumble components from raw report of size "sv << output.raw_report.size() << "; forwarding existing low/high rumble values"sv;
++              }
++            }
++#endif
++            if (gamepad->has_last_rumble && gamepad->last_low_frequency_rumble == forwarded_low && gamepad->last_high_frequency_rumble == forwarded_high) {
++              return;
++            }
++            gamepad->has_last_rumble = true;
++            gamepad->last_low_frequency_rumble = forwarded_low;
++            gamepad->last_high_frequency_rumble = forwarded_high;
++            raise_feedback_unlocked(gamepad, gamepad_feedback_msg_t::make_rumble(gamepad->client_relative_index, forwarded_low, forwarded_high));
++            break;
+           }
+-          gamepad->has_last_rumble = true;
+-          gamepad->last_low_frequency_rumble = output.low_frequency_rumble;
+-          gamepad->last_high_frequency_rumble = output.high_frequency_rumble;
+-          raise_feedback_unlocked(gamepad, gamepad_feedback_msg_t::make_rumble(gamepad->client_relative_index, output.low_frequency_rumble, output.high_frequency_rumble));
+-          break;
+         case lvh::GamepadOutputKind::trigger_rumble:
+           if (gamepad->has_last_trigger_rumble && gamepad->last_left_trigger_rumble == output.left_trigger_rumble && gamepad->last_right_trigger_rumble == output.right_trigger_rumble) {
+             return;
+@@ -753,6 +779,16 @@ namespace platf::virtualhid {
+     gamepad->adapter = std::move(created.adapter);
+     gamepad->feedback_queue = std::move(feedback_queue);
+     gamepad->client_relative_index = id.clientRelativeIndex;
++    // Judge compatibility from the profile of the actually created virtual
++    // device, not from the configured gamepad name alone. This also covers
++    // the "auto" selection path, where the profile is chosen from the
++    // client-reported controller type.
++    gamepad->gamepad_kind = gamepad->adapter->gamepad() ? gamepad->adapter->gamepad()->profile().gamepad_kind : profile_for_name(selected).profile().gamepad_kind;
++#ifdef __linux__
++    gamepad->switch_rumble_evdev_compat =
++      config::input.switch_rumble_mode == config::SWITCH_RUMBLE_MODE_EVDEV_LEGACY &&
++      gamepad->gamepad_kind == lvh::GamepadProfileKind::switch_pro;
++#endif
+     gamepad->adapter->set_output_callback([weak_gamepad = std::weak_ptr {gamepad}](const lvh::GamepadOutput &output) {
+       if (const auto gamepad = weak_gamepad.lock()) {
+         handle_output(gamepad, output);
+@@ -781,6 +817,7 @@ namespace platf::virtualhid {
+     gamepad->feedback_queue = std::move(feedback_queue);
+     gamepad->client_relative_index = id.clientRelativeIndex;
+     gamepad->has_last_rumble = false;
++    gamepad->has_warned_undecodable_rumble = false;
+     gamepad->has_last_trigger_rumble = false;
+     gamepad->has_last_rgb = false;
+     gamepad->has_last_player_leds = false;
+diff --git a/tests/unit/platform/test_virtualhid_input.cpp b/tests/unit/platform/test_virtualhid_input.cpp
+index c27278f..95a937c 100644
+--- a/tests/unit/platform/test_virtualhid_input.cpp
++++ b/tests/unit/platform/test_virtualhid_input.cpp
+@@ -233,6 +233,48 @@ namespace {
+       return feedback_queue_;
+     }
+ 
++    /**
++     * @brief Dispatch a rumble output through the real Sunshine callback path.
++     *
++     * @param adapter Allocated gamepad adapter.
++     * @param low Existing libvirtualhid low-frequency value.
++     * @param high Existing libvirtualhid high-frequency value.
++     * @param raw Raw Switch rumble report carried by the output.
++     */
++    void dispatch_rumble(lvh::GamepadStateAdapter *adapter, std::uint16_t low, std::uint16_t high, const std::vector<std::uint8_t> &raw) {
++      lvh::GamepadOutput output;
++      output.kind = lvh::GamepadOutputKind::rumble;
++      output.low_frequency_rumble = low;
++      output.high_frequency_rumble = high;
++      output.raw_report = raw;
++      ASSERT_TRUE(adapter->dispatch_output(output).ok());
++    }
++
++    /**
++     * @brief Discard feedback emitted during gamepad allocation (motion state).
++     */
++    void discard_pending_feedback() {
++      while (feedback_queue()->pop(0ms)) {
++      }
++    }
++
++    /**
++     * @brief Expect the next feedback message to be a rumble notification.
++     *
++     * @param id Expected client-relative controller id.
++     * @param low Expected low-frequency / left-motor value.
++     * @param high Expected high-frequency / right-motor value.
++     */
++
++    void expect_rumble_feedback(std::uint16_t id, std::uint16_t low, std::uint16_t high) {
++      auto feedback = feedback_queue()->pop(10ms);
++      ASSERT_TRUE(feedback);
++      EXPECT_EQ(feedback->type, platf::gamepad_feedback_e::rumble);
++      EXPECT_EQ(feedback->id, id);
++      EXPECT_EQ(feedback->data.rumble.lowfreq, low);
++      EXPECT_EQ(feedback->data.rumble.highfreq, high);
++    }
++
+   private:
+     config::input_t original_input;  ///< Input configuration restored after each test.
+     std::unique_ptr<platf::virtualhid::input_context_t> context_;  ///< Shared fake virtual devices.
+@@ -709,6 +751,254 @@ TEST_F(VirtualHidDeviceTest, RoutesAndDeduplicatesGamepadFeedback) {
+   ASSERT_TRUE(adapter->dispatch_output(output).ok());
+ }
+ 
++namespace {
++
++  // Switch rumble reports (id 0x10 unless noted) encoding quantized amplitude
++  // index 78 = 40809 on the requested side(s): frame byte1 = 78*2 = 0x9C
++  // (high band), byte3 = 0x40 + 78/2 = 0x67 (low band). The other side uses
++  // index 0 (byte3 = 0x40). Existing libvirtualhid low/high for a one-sided
++  // report are both 40809 (per-band max); the per-side legacy motors are
++  // (40809, 0) for left-only and (0, 40809) for right-only.
++  const std::vector<std::uint8_t> switch_left_only {0x10, 0x00, 0x00, 0x9C, 0x00, 0x67, 0x00, 0x00, 0x00, 0x40};
++  const std::vector<std::uint8_t> switch_right_only {0x10, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x9C, 0x00, 0x67};
++  const std::vector<std::uint8_t> switch_both {0x10, 0x00, 0x00, 0x9C, 0x00, 0x67, 0x00, 0x9C, 0x00, 0x67};
++  const std::vector<std::uint8_t> switch_stop {0x10, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x40};
++  const std::vector<std::uint8_t> switch_left_only_id01 {0x01, 0x00, 0x00, 0x9C, 0x00, 0x67, 0x00, 0x00, 0x00, 0x40};
++  // Native HD-Rumble vectors: existing low/high are 22251/5213 (symmetric)
++  // and 22251/14119 (asymmetric).
++  const std::vector<std::uint8_t> switch_native_symmetric {0x10, 0x07, 0x74, 0x1A, 0x3D, 0x59, 0x74, 0x1A, 0x3D, 0x59};
++  const std::vector<std::uint8_t> switch_native_asymmetric {0x10, 0x00, 0x00, 0x1A, 0x00, 0x59, 0x00, 0x3C, 0x00, 0x45};
++
++  // The evdev-compat conversion in Sunshine is Linux-only. On other
++  // platforms the same configuration must keep the existing low/high
++  // forwarding; the evdev tests below assert that behavior there instead
++  // of being skipped wholesale.
++  #ifdef __linux__
++  constexpr bool kSwitchEvdevCompatActive = true;
++  #else
++  constexpr bool kSwitchEvdevCompatActive = false;
++  #endif
++
++}  // namespace
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleModeDefaultsToFrequencyBands) {
++  EXPECT_EQ(config::input.switch_rumble_mode, "frequency_bands");
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleDefaultModeKeepsFrequencyBands) {
++  config::input.switch_rumble_mode = "frequency_bands";
++  auto *adapter = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++
++  dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++  expect_rumble_feedback(3, 40809, 40809);
++  // Identical converted values are deduplicated.
++  dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++  EXPECT_FALSE(feedback_queue()->pop(0ms));
++
++  dispatch_rumble(adapter, 0, 0, switch_stop);
++  expect_rumble_feedback(3, 0, 0);
++  dispatch_rumble(adapter, 40809, 40809, switch_right_only);
++  expect_rumble_feedback(3, 40809, 40809);
++  dispatch_rumble(adapter, 0, 0, switch_stop);
++  expect_rumble_feedback(3, 0, 0);
++  dispatch_rumble(adapter, 40809, 40809, switch_both);
++  expect_rumble_feedback(3, 40809, 40809);
++  dispatch_rumble(adapter, 0, 0, switch_stop);
++  expect_rumble_feedback(3, 0, 0);
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleEvdevLegacyModeConvertsPerSideBeforeDedupe) {
++  config::input.switch_rumble_mode = "evdev_legacy";
++  auto *adapter = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++  EXPECT_EQ(adapter->gamepad()->profile().gamepad_kind, lvh::GamepadProfileKind::switch_pro);
++
++  if constexpr (kSwitchEvdevCompatActive) {
++    // Continuous sequence without a stop in between: every converted value
++    // differs from the previous one, so all four notifications are emitted.
++    dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++    expect_rumble_feedback(3, 40809, 0);
++    dispatch_rumble(adapter, 40809, 40809, switch_right_only);
++    expect_rumble_feedback(3, 0, 40809);
++    dispatch_rumble(adapter, 40809, 40809, switch_both);
++    expect_rumble_feedback(3, 40809, 40809);
++    dispatch_rumble(adapter, 0, 0, switch_stop);
++    expect_rumble_feedback(3, 0, 0);
++
++    // Only an identical converted value is deduplicated.
++    dispatch_rumble(adapter, 40809, 40809, switch_both);
++    expect_rumble_feedback(3, 40809, 40809);
++    dispatch_rumble(adapter, 40809, 40809, switch_both);
++    EXPECT_FALSE(feedback_queue()->pop(0ms));
++  } else {
++    // Non-Linux: evdev_legacy must not change the existing low/high
++    // forwarding, so left/right/both all map to 40809/40809 and the
++    // duplicates are deduplicated; only a stop notifies again.
++    dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++    expect_rumble_feedback(3, 40809, 40809);
++    dispatch_rumble(adapter, 40809, 40809, switch_right_only);
++    EXPECT_FALSE(feedback_queue()->pop(0ms));
++    dispatch_rumble(adapter, 40809, 40809, switch_both);
++    EXPECT_FALSE(feedback_queue()->pop(0ms));
++    dispatch_rumble(adapter, 0, 0, switch_stop);
++    expect_rumble_feedback(3, 0, 0);
++    dispatch_rumble(adapter, 40809, 40809, switch_both);
++    expect_rumble_feedback(3, 40809, 40809);
++    dispatch_rumble(adapter, 40809, 40809, switch_both);
++    EXPECT_FALSE(feedback_queue()->pop(0ms));
++  }
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleEvdevLegacyModeAppliesToAutoSelectedSwitch) {
++  config::input.switch_rumble_mode = "evdev_legacy";
++  auto *adapter = allocate_gamepad("auto"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++  ASSERT_EQ(adapter->gamepad()->profile().gamepad_kind, lvh::GamepadProfileKind::switch_pro);
++
++  if constexpr (kSwitchEvdevCompatActive) {
++    dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++    expect_rumble_feedback(3, 40809, 0);
++    dispatch_rumble(adapter, 40809, 40809, switch_right_only);
++    expect_rumble_feedback(3, 0, 40809);
++  } else {
++    dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++    expect_rumble_feedback(3, 40809, 40809);
++    dispatch_rumble(adapter, 40809, 40809, switch_right_only);
++    EXPECT_FALSE(feedback_queue()->pop(0ms));
++  }
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleModeUnsetKeepsDefaultBehavior) {
++  config::input.switch_rumble_mode.clear();
++  auto *adapter = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++
++  dispatch_rumble(adapter, 40809, 40809, switch_left_only);
++  expect_rumble_feedback(3, 40809, 40809);
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleDefaultModePreservesNativeHdRumble) {
++  config::input.switch_rumble_mode = "frequency_bands";
++  auto *adapter = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++
++  dispatch_rumble(adapter, 22251, 5213, switch_native_symmetric);
++  expect_rumble_feedback(3, 22251, 5213);
++  dispatch_rumble(adapter, 0, 0, switch_stop);
++  expect_rumble_feedback(3, 0, 0);
++  dispatch_rumble(adapter, 22251, 14119, switch_native_asymmetric);
++  expect_rumble_feedback(3, 22251, 14119);
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleEvdevLegacyModeLeavesX360Unchanged) {
++  config::input.switch_rumble_mode = "evdev_legacy";
++  auto *adapter = allocate_gamepad("x360"sv, LI_CTYPE_XBOX);
++  ASSERT_NE(adapter, nullptr);
++
++  dispatch_rumble(adapter, 40000, 0, {});
++  expect_rumble_feedback(3, 40000, 0);
++  dispatch_rumble(adapter, 0, 40000, {});
++  expect_rumble_feedback(3, 0, 40000);
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleEvdevLegacyModeFallsBackOnUndecodableRawReport) {
++  config::input.switch_rumble_mode = "evdev_legacy";
++  auto *adapter = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++
++  // Empty raw report: fall back to the existing low/high values.
++  dispatch_rumble(adapter, 12345, 678, {});
++  expect_rumble_feedback(3, 12345, 678);
++  // Short raw report: fall back.
++  dispatch_rumble(adapter, 2222, 333, {0x10, 0x00, 0x00});
++  expect_rumble_feedback(3, 2222, 333);
++  // Invalid frame (left low value 0x3F below 0x40): fall back.
++  dispatch_rumble(adapter, 111, 222, {0x10, 0x00, 0x00, 0x00, 0x00, 0x3F, 0x00, 0x00, 0x00, 0x40});
++  expect_rumble_feedback(3, 111, 222);
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleEvdevLegacyModeHandlesId01AndPreservesLedOutputs) {
++  config::input.switch_rumble_mode = "evdev_legacy";
++  auto *adapter = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO);
++  ASSERT_NE(adapter, nullptr);
++  discard_pending_feedback();
++
++  // id 0x01 vibration area uses the same per-side conversion on Linux,
++  // and the unchanged low/high forwarding elsewhere.
++  dispatch_rumble(adapter, 40809, 40809, switch_left_only_id01);
++  if constexpr (kSwitchEvdevCompatActive) {
++    expect_rumble_feedback(3, 40809, 0);
++  } else {
++    expect_rumble_feedback(3, 40809, 40809);
++  }
++
++  lvh::GamepadOutput leds;
++  leds.kind = lvh::GamepadOutputKind::player_leds;
++  leds.player_leds = {true, false, false, false};
++  leds.flashing_player_leds = {true, false, false, false};
++  ASSERT_TRUE(adapter->dispatch_output(leds).ok());
++  auto feedback = feedback_queue()->pop(10ms);
++  ASSERT_TRUE(feedback);
++  EXPECT_EQ(feedback->type, platf::gamepad_feedback_e::set_player_leds);
++  EXPECT_EQ(feedback->data.player_leds.solid, 0x01);
++  EXPECT_EQ(feedback->data.player_leds.flashing, 0x01);
++
++  lvh::GamepadOutput rgb;
++  rgb.kind = lvh::GamepadOutputKind::rgb_led;
++  rgb.red = 10;
++  rgb.green = 20;
++  rgb.blue = 30;
++  ASSERT_TRUE(adapter->dispatch_output(rgb).ok());
++  feedback = feedback_queue()->pop(10ms);
++  ASSERT_TRUE(feedback);
++  EXPECT_EQ(feedback->type, platf::gamepad_feedback_e::set_rgb_led);
++  EXPECT_EQ(feedback->data.rgb_led.r, 10);
++  EXPECT_EQ(feedback->data.rgb_led.g, 20);
++  EXPECT_EQ(feedback->data.rgb_led.b, 30);
++}
++
++TEST_F(VirtualHidDeviceTest, SwitchRumbleEvdevLegacyModeIsIndependentPerController) {
++  config::input.switch_rumble_mode = "evdev_legacy";
++  auto *pad0 = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO, 0, 0, 3);
++  ASSERT_NE(pad0, nullptr);
++  auto *pad1 = allocate_gamepad("switch"sv, LI_CTYPE_NINTENDO, 0, 1, 4);
++  ASSERT_NE(pad1, nullptr);
++  discard_pending_feedback();
++
++  // Expected values for a left-only report: per-side on Linux evdev
++  // compat, unchanged low/high elsewhere.
++  const std::uint16_t left_low = 40809;
++  const std::uint16_t left_high = kSwitchEvdevCompatActive ? 0 : 40809;
++  const std::uint16_t right_low = kSwitchEvdevCompatActive ? 0 : 40809;
++  const std::uint16_t right_high = 40809;
++
++  dispatch_rumble(pad0, 40809, 40809, switch_left_only);
++  expect_rumble_feedback(3, left_low, left_high);
++  // Same converted value on a different controller is not deduplicated.
++  dispatch_rumble(pad1, 40809, 40809, switch_left_only);
++  expect_rumble_feedback(4, left_low, left_high);
++
++  dispatch_rumble(pad0, 40809, 40809, switch_right_only);
++  if constexpr (kSwitchEvdevCompatActive) {
++    expect_rumble_feedback(3, right_low, right_high);
++  } else {
++    // Unchanged low/high forwarding deduplicates the right-only report.
++    EXPECT_FALSE(feedback_queue()->pop(0ms));
++  }
++  // pad1 state is unaffected by pad0 changes.
++  dispatch_rumble(pad1, 40809, 40809, switch_left_only);
++  EXPECT_FALSE(feedback_queue()->pop(0ms));
++  dispatch_rumble(pad1, 0, 0, switch_stop);
++  expect_rumble_feedback(4, 0, 0);
++}
++
+ TEST_F(VirtualHidDeviceTest, TranslatesGamepadTouchMotionAndBattery) {
+   const auto capabilities = static_cast<std::uint16_t>(LI_CCAP_ACCEL | LI_CCAP_GYRO | LI_CCAP_TOUCHPAD | LI_CCAP_BATTERY_STATE);
+   auto *adapter = allocate_gamepad("ds5"sv, LI_CTYPE_PS, capabilities);

@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: MPL-2.0
+# Clean CPU main candidate image (production build, no old-image COPY).
+#
+# Build context is the clean staging directory assembled by build-production.sh.
+# The base is pinned by registry manifest digest; the build script records the
+# matching config ID. The runtime package set is the signed 20261231 snapshot
+# delta from that base, checked against packages-main.lock (432 rows). This
+# file contains no review IDs, no old expected binary SHA, and no internal
+# host paths.
+#
+# Build args are supplied by build-production.sh:
+#   BUILD_ID, SOURCE_DATE_EPOCH, SUNSHINE_BINARY_SHA, GAMETESTER_SHA,
+#   BRIDGE_SHA, ASSETS_MANIFEST_SHA, PUBLIC_CORE_MANIFEST_SHA, DESKTOP_SHA,
+#   DELTA_SHA, LOCK_SHA
+FROM debian:trixie@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f
+
+ARG BUILD_ID
+ARG SOURCE_DATE_EPOCH
+ARG SUNSHINE_BINARY_SHA
+ARG GAMETESTER_SHA
+ARG BRIDGE_SHA
+ARG ASSETS_MANIFEST_SHA
+ARG PUBLIC_CORE_MANIFEST_SHA
+ARG DESKTOP_SHA
+ARG DELTA_SHA
+ARG LOCK_SHA
+ARG CA_BUNDLE_SHA
+ARG CA_COUNT
+
+USER root
+
+# Signed snapshot only. The base image has no ca-certificates, so the
+# canonical Debian CA bundle (generated only from the signed ca-certificates
+# .deb) is provided as a build input for the initial HTTPS index fetch; apt
+# signature verification remains enabled. The snapshot Release is old, so
+# Check-Valid-Until is no for that timestamp only. The build host trust store
+# is never copied into a layer.
+COPY snapshot.sources /etc/apt/sources.list.d/d.sources
+COPY ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY packages-delta.txt /tmp/packages-delta.txt
+COPY packages-main.lock /usr/local/share/packages-main.lock
+COPY check-apt-lock.sh /usr/local/bin/check-apt-lock.sh
+RUN set -eux; \
+    echo "$CA_BUNDLE_SHA  /etc/ssl/certs/ca-certificates.crt" | sha256sum -c -; \
+    test "$(grep -c 'BEGIN CERTIFICATE' /etc/ssl/certs/ca-certificates.crt)" = "$CA_COUNT"; \
+    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list.d/ubuntu.sources; \
+    dpkg --add-architecture i386; \
+    apt-get -o Acquire::https::CaInfo=/etc/ssl/certs/ca-certificates.crt update; \
+    apt-get -o Acquire::https::CaInfo=/etc/ssl/certs/ca-certificates.crt install -y --no-install-recommends $(cat /tmp/packages-delta.txt); \
+    /usr/local/bin/check-apt-lock.sh /usr/local/share/packages-main.lock; \
+    rm -f /tmp/packages-delta.txt; \
+    rm -rf /var/lib/apt/lists/*
+
+# Explicit new-build/runtime inputs only. The build script has staged and
+# verified them; the checks below are fail-closed. No old image COPY.
+COPY sunshine-final /build/sunshine-final
+RUN set -eux; \
+    install -d /usr/bin /usr/local/bin /usr/share/applications /etc \
+              /opt/sunshine-patched /opt/libvirtualinput /usr/local/share; \
+    cp /build/sunshine-final/usr/bin/sunshine /usr/bin/sunshine; \
+    cp -a /build/sunshine-final/usr/local/bin/. /usr/local/bin/; \
+    cp /build/sunshine-final/usr/share/applications/gamepad-tester.desktop /usr/share/applications/; \
+    cp /build/sunshine-final/etc/asound.conf /etc/; \
+    cp -a /build/sunshine-final/opt/sunshine-patched/. /opt/sunshine-patched/; \
+    cp -a /build/sunshine-final/opt/libvirtualinput/. /opt/libvirtualinput/; \
+    ln -s /opt/sunshine-patched/assets /usr/local/assets; \
+    cp -a /build/sunshine-final/usr/local/share/. /usr/local/share/; \
+    echo "$SUNSHINE_BINARY_SHA  /usr/bin/sunshine" | sha256sum -c -; \
+    echo "$GAMETESTER_SHA  /usr/local/bin/gamepad_tester" | sha256sum -c -; \
+    echo "$BRIDGE_SHA  /opt/libvirtualinput/current/bin/vinput-wayland" | sha256sum -c -; \
+    echo "$ASSETS_MANIFEST_SHA  /opt/sunshine-patched/assets-manifest.txt" | sha256sum -c -; \
+    echo "$PUBLIC_CORE_MANIFEST_SHA  /opt/libvirtualinput/public-core-manifest.txt" | sha256sum -c -; \
+    echo "$DESKTOP_SHA  /usr/share/applications/gamepad-tester.desktop" | sha256sum -c -; \
+    test -x /usr/bin/sunshine; \
+    test -x /usr/local/bin/gamepad_tester; \
+    test -x /opt/libvirtualinput/current/bin/vinput-wayland; \
+    test ! -e /opt/libvirtualinput/0.1.0-5c8acd8-wayland; \
+    test ! -e /opt/libvirtualinput/libvirtualinput-0.1.0-linux-amd64-wayland; \
+    if ldd /usr/bin/sunshine | grep -q 'not found'; then echo 'missing sunshine libs' >&2; ldd /usr/bin/sunshine >&2; exit 1; fi; \
+    if ldd /usr/local/bin/gamepad_tester | grep -q 'not found'; then echo 'missing gamepad_tester libs' >&2; ldd /usr/local/bin/gamepad_tester >&2; exit 1; fi; \
+    cd /opt/sunshine-patched/assets && sha256sum -c ../assets-manifest.txt >/dev/null; \
+    cd /opt/libvirtualinput/public-core-0.1.0 && sha256sum -c ../public-core-manifest.txt >/dev/null; \
+    if find / -xdev -type l -lname '/work/*' | grep -q .; then echo 'build-path symlink found' >&2; find / -xdev -type l -lname '/work/*' >&2; exit 1; fi; \
+    test -f /usr/local/share/final-candidate-provenance.txt; \
+    test -f /usr/local/share/sunshine-build-info.txt; \
+    grep -q "sunshine_binary_sha=$SUNSHINE_BINARY_SHA" /usr/local/share/sunshine-build-info.txt; \
+    grep -q "build_id=$BUILD_ID" /usr/local/share/final-candidate-provenance.txt; \
+    grep -q "source_date_epoch=$SOURCE_DATE_EPOCH" /usr/local/share/final-candidate-provenance.txt; \
+    test -f /usr/local/assets/apps.json; \
+    test "$(readlink /usr/local/assets)" = /opt/sunshine-patched/assets; \
+    /usr/bin/sunshine --version 2>&1 | grep -q 'Sunshine version'; \
+    rm -rf /build; \
+    useradd -m -u 1000 vinput; \
+    install -d -o vinput -g vinput /tmp/state /tmp/wlhome; \
+    chmod 1777 /tmp/.X11-unix 2>/dev/null || true; \
+    chmod 0755 /usr/local/bin/* /usr/bin/sunshine; \
+    chmod 0644 /etc/asound.conf /usr/share/applications/gamepad-tester.desktop /usr/local/share/*; \
+    dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' | sort \
+      > /usr/local/share/final-candidate-packages.tsv
+
+LABEL org.libvirtualinput.recipe="clean-cpu-main" \
+      org.libvirtualinput.base="debian:trixie@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f" \
+      org.libvirtualinput.build_id="${BUILD_ID}" \
+      org.libvirtualinput.sunshine_binary_sha="${SUNSHINE_BINARY_SHA}" \
+      org.libvirtualinput.ca_bundle_sha="${CA_BUNDLE_SHA}" \
+      org.libvirtualinput.ca_count="${CA_COUNT}" \
+      org.libvirtualinput.build_kind="assembly-of-pinned-build" \
+      org.libvirtualinput.sunshine_source_build="not-run-in-this-unit" \
+      org.libvirtualinput.build="rootless-podman-local-clean-no-push"
+
+USER 1000:1000
+WORKDIR /tmp
+ENTRYPOINT ["/usr/local/bin/entrypoint-unified.sh"]

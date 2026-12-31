@@ -1,0 +1,239 @@
+name	version	source	checksum	license	manifest	graph
+aead	0.5.2	registry+https://github.com/rust-lang/crates.io-index	d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0	MIT OR Apache-2.0	registry/src/aead-0.5.2/Cargo.toml	metadata
+aes	0.8.4	registry+https://github.com/rust-lang/crates.io-index	b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0	MIT OR Apache-2.0	registry/src/aes-0.8.4/Cargo.toml	metadata
+aes-gcm	0.10.3	registry+https://github.com/rust-lang/crates.io-index	831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1	Apache-2.0 OR MIT	registry/src/aes-gcm-0.10.3/Cargo.toml	metadata
+aho-corasick	1.1.4	registry+https://github.com/rust-lang/crates.io-index	ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301	Unlicense OR MIT	registry/src/aho-corasick-1.1.4/Cargo.toml	metadata
+anstream	1.0.0	registry+https://github.com/rust-lang/crates.io-index	824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d	MIT OR Apache-2.0	registry/src/anstream-1.0.0/Cargo.toml	metadata
+anstyle	1.0.14	registry+https://github.com/rust-lang/crates.io-index	940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000	MIT OR Apache-2.0	registry/src/anstyle-1.0.14/Cargo.toml	metadata
+anstyle-parse	1.0.0	registry+https://github.com/rust-lang/crates.io-index	52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e	MIT OR Apache-2.0	registry/src/anstyle-parse-1.0.0/Cargo.toml	metadata
+anstyle-query	1.1.5	registry+https://github.com/rust-lang/crates.io-index	40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc	MIT OR Apache-2.0	registry/src/anstyle-query-1.1.5/Cargo.toml	metadata
+anyhow	1.0.102	registry+https://github.com/rust-lang/crates.io-index	7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c	MIT OR Apache-2.0	registry/src/anyhow-1.0.102/Cargo.toml	metadata
+askama	0.14.0	registry+https://github.com/rust-lang/crates.io-index	f75363874b771be265f4ffe307ca705ef6f3baa19011c149da8674a87f1b75c4	MIT OR Apache-2.0	registry/src/askama-0.14.0/Cargo.toml	metadata
+askama_derive	0.14.0	registry+https://github.com/rust-lang/crates.io-index	129397200fe83088e8a68407a8e2b1f826cf0086b21ccdb866a722c8bcd3a94f	MIT OR Apache-2.0	registry/src/askama_derive-0.14.0/Cargo.toml	metadata
+askama_parser	0.14.0	registry+https://github.com/rust-lang/crates.io-index	d6ab5630b3d5eaf232620167977f95eb51f3432fc76852328774afbd242d4358	MIT OR Apache-2.0	registry/src/askama_parser-0.14.0/Cargo.toml	metadata
+atomic_refcell	0.1.13	registry+https://github.com/rust-lang/crates.io-index	41e67cd8309bbd06cd603a9e693a784ac2e5d1e955f11286e355089fcab3047c	Apache-2.0/MIT	registry/src/atomic_refcell-0.1.13/Cargo.toml	metadata
+autocfg	1.5.0	registry+https://github.com/rust-lang/crates.io-index	c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8	Apache-2.0 OR MIT	registry/src/autocfg-1.5.0/Cargo.toml	metadata
+base64	0.22.1	registry+https://github.com/rust-lang/crates.io-index	72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6	MIT OR Apache-2.0	registry/src/base64-0.22.1/Cargo.toml	metadata
+base64ct	1.8.3	registry+https://github.com/rust-lang/crates.io-index	2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06	Apache-2.0 OR MIT	registry/src/base64ct-1.8.3/Cargo.toml	metadata
+basic-toml	0.1.10	registry+https://github.com/rust-lang/crates.io-index	ba62675e8242a4c4e806d12f11d136e626e6c8361d6b829310732241652a178a	MIT OR Apache-2.0	registry/src/basic-toml-0.1.10/Cargo.toml	metadata
+bincode	1.3.3	registry+https://github.com/rust-lang/crates.io-index	b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad	MIT	registry/src/bincode-1.3.3/Cargo.toml	metadata
+bindgen	0.72.1	registry+https://github.com/rust-lang/crates.io-index	993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895	BSD-3-Clause	registry/src/bindgen-0.72.1/Cargo.toml	metadata
+bitflags	2.11.0	registry+https://github.com/rust-lang/crates.io-index	843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af	MIT OR Apache-2.0	registry/src/bitflags-2.11.0/Cargo.toml	metadata
+block-buffer	0.10.4	registry+https://github.com/rust-lang/crates.io-index	3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71	MIT OR Apache-2.0	registry/src/block-buffer-0.10.4/Cargo.toml	metadata
+block-padding	0.3.3	registry+https://github.com/rust-lang/crates.io-index	a8894febbff9f758034a5b8e12d87918f56dfc64a8e1fe757d65e29041538d93	MIT OR Apache-2.0	registry/src/block-padding-0.3.3/Cargo.toml	metadata
+bstr	1.12.1	registry+https://github.com/rust-lang/crates.io-index	63044e1ae8e69f3b5a92c736ca6269b8d12fa7efe39bf34ddb06d102cf0e2cab	MIT OR Apache-2.0	registry/src/bstr-1.12.1/Cargo.toml	metadata
+bumpalo	3.20.2	registry+https://github.com/rust-lang/crates.io-index	5d20789868f4b01b2f2caec9f5c4e0213b41e3e5702a50157d699ae31ced2fcb	MIT OR Apache-2.0	registry/src/bumpalo-3.20.2/Cargo.toml	metadata
+bytes	1.12.0	registry+https://github.com/rust-lang/crates.io-index	8ae3f5d315924270530207e2a68396c3cc547f6dca3fbdca317cfb1a51edb593	MIT	registry/src/bytes-1.12.0/Cargo.toml	metadata
+camino	1.2.2	registry+https://github.com/rust-lang/crates.io-index	e629a66d692cb9ff1a1c664e41771b3dcaf961985a9774c0eb0bd1b51cf60a48	MIT OR Apache-2.0	registry/src/camino-1.2.2/Cargo.toml	metadata
+cargo-platform	0.1.9	registry+https://github.com/rust-lang/crates.io-index	e35af189006b9c0f00a064685c727031e3ed2d8020f7ba284d78cc2671bd36ea	MIT OR Apache-2.0	registry/src/cargo-platform-0.1.9/Cargo.toml	metadata
+cargo_metadata	0.19.2	registry+https://github.com/rust-lang/crates.io-index	dd5eb614ed4c27c5d706420e4320fbe3216ab31fa1c33cd8246ac36dae4479ba	MIT	registry/src/cargo_metadata-0.19.2/Cargo.toml	metadata
+cbc	0.1.2	registry+https://github.com/rust-lang/crates.io-index	26b52a9543ae338f279b96b0b9fed9c8093744685043739079ce85cd58f289a6	MIT OR Apache-2.0	registry/src/cbc-0.1.2/Cargo.toml	metadata
+cc	1.2.56	registry+https://github.com/rust-lang/crates.io-index	aebf35691d1bfb0ac386a69bac2fde4dd276fb618cf8bf4f5318fe285e821bb2	MIT OR Apache-2.0	registry/src/cc-1.2.56/Cargo.toml	metadata
+cexpr	0.6.0	registry+https://github.com/rust-lang/crates.io-index	6fac387a98bb7c37292057cffc56d62ecb629900026402633ae9160df93a8766	Apache-2.0/MIT	registry/src/cexpr-0.6.0/Cargo.toml	metadata
+cfg-expr	0.20.6	registry+https://github.com/rust-lang/crates.io-index	78cef5b5a1a6827c7322ae2a636368a573006b27cfa76c7ebd53e834daeaab6a	MIT OR Apache-2.0	registry/src/cfg-expr-0.20.6/Cargo.toml	metadata
+cfg-if	1.0.4	registry+https://github.com/rust-lang/crates.io-index	9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801	MIT OR Apache-2.0	registry/src/cfg-if-1.0.4/Cargo.toml	metadata
+cipher	0.4.4	registry+https://github.com/rust-lang/crates.io-index	773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad	MIT OR Apache-2.0	registry/src/cipher-0.4.4/Cargo.toml	metadata
+clang-sys	1.8.1	registry+https://github.com/rust-lang/crates.io-index	0b023947811758c97c59bf9d1c188fd619ad4718dcaa767947df1cadb14f39f4	Apache-2.0	registry/src/clang-sys-1.8.1/Cargo.toml	metadata
+clap	4.6.1	registry+https://github.com/rust-lang/crates.io-index	1ddb117e43bbf7dacf0a4190fef4d345b9bad68dfc649cb349e7d17d28428e51	MIT OR Apache-2.0	registry/src/clap-4.6.1/Cargo.toml	metadata
+clap_builder	4.6.0	registry+https://github.com/rust-lang/crates.io-index	714a53001bf66416adb0e2ef5ac857140e7dc3a0c48fb28b2f10762fc4b5069f	MIT OR Apache-2.0	registry/src/clap_builder-4.6.0/Cargo.toml	metadata
+clap_derive	4.6.1	registry+https://github.com/rust-lang/crates.io-index	f2ce8604710f6733aa641a2b3731eaa1e8b3d9973d5e3565da11800813f997a9	MIT OR Apache-2.0	registry/src/clap_derive-4.6.1/Cargo.toml	metadata
+clap_lex	1.1.0	registry+https://github.com/rust-lang/crates.io-index	c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9	MIT OR Apache-2.0	registry/src/clap_lex-1.1.0/Cargo.toml	metadata
+cmake	0.1.57	registry+https://github.com/rust-lang/crates.io-index	75443c44cd6b379beb8c5b45d85d0773baf31cce901fe7bb252f4eff3008ef7d	MIT OR Apache-2.0	registry/src/cmake-0.1.57/Cargo.toml	metadata
+colorchoice	1.0.5	registry+https://github.com/rust-lang/crates.io-index	1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570	MIT OR Apache-2.0	registry/src/colorchoice-1.0.5/Cargo.toml	metadata
+const-oid	0.9.6	registry+https://github.com/rust-lang/crates.io-index	c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8	Apache-2.0 OR MIT	registry/src/const-oid-0.9.6/Cargo.toml	metadata
+crossbeam-deque	0.8.6	registry+https://github.com/rust-lang/crates.io-index	9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51	MIT OR Apache-2.0	registry/src/crossbeam-deque-0.8.6/Cargo.toml	metadata
+crossbeam-epoch	0.9.18	registry+https://github.com/rust-lang/crates.io-index	5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e	MIT OR Apache-2.0	registry/src/crossbeam-epoch-0.9.18/Cargo.toml	metadata
+crossbeam-utils	0.8.21	registry+https://github.com/rust-lang/crates.io-index	d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28	MIT OR Apache-2.0	registry/src/crossbeam-utils-0.8.21/Cargo.toml	metadata
+crypto-common	0.1.7	registry+https://github.com/rust-lang/crates.io-index	78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a	MIT OR Apache-2.0	registry/src/crypto-common-0.1.7/Cargo.toml	metadata
+ctr	0.9.2	registry+https://github.com/rust-lang/crates.io-index	0369ee1ad671834580515889b80f2ea915f23b8be8d0daa4bbaf2ac5c7590835	MIT OR Apache-2.0	registry/src/ctr-0.9.2/Cargo.toml	metadata
+der	0.7.10	registry+https://github.com/rust-lang/crates.io-index	e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb	Apache-2.0 OR MIT	registry/src/der-0.7.10/Cargo.toml	metadata
+der_derive	0.7.3	registry+https://github.com/rust-lang/crates.io-index	8034092389675178f570469e6c3b0465d3d30b4505c294a6550db47f3c17ad18	Apache-2.0 OR MIT	registry/src/der_derive-0.7.3/Cargo.toml	metadata
+digest	0.10.7	registry+https://github.com/rust-lang/crates.io-index	9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292	MIT OR Apache-2.0	registry/src/digest-0.10.7/Cargo.toml	metadata
+either	1.15.0	registry+https://github.com/rust-lang/crates.io-index	48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719	MIT OR Apache-2.0	registry/src/either-1.15.0/Cargo.toml	metadata
+equivalent	1.0.2	registry+https://github.com/rust-lang/crates.io-index	877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f	Apache-2.0 OR MIT	registry/src/equivalent-1.0.2/Cargo.toml	metadata
+fallible-iterator	0.3.0	registry+https://github.com/rust-lang/crates.io-index	2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649	MIT/Apache-2.0	registry/src/fallible-iterator-0.3.0/Cargo.toml	metadata
+fastrand	2.4.1	registry+https://github.com/rust-lang/crates.io-index	9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6	Apache-2.0 OR MIT	registry/src/fastrand-2.4.1/Cargo.toml	metadata
+fec-rs	0.1.0	registry+https://github.com/rust-lang/crates.io-index	7a86d2bb0db9647ee5dece2ea54a808c14428db009ad751f95b091598835cd0b	BSD-2-Clause	registry/src/fec-rs-0.1.0/Cargo.toml	metadata
+find-msvc-tools	0.1.9	registry+https://github.com/rust-lang/crates.io-index	5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582	MIT OR Apache-2.0	registry/src/find-msvc-tools-0.1.9/Cargo.toml	metadata
+flagset	0.4.7	registry+https://github.com/rust-lang/crates.io-index	b7ac824320a75a52197e8f2d787f6a38b6718bb6897a35142d749af3c0e8f4fe	Apache-2.0	registry/src/flagset-0.4.7/Cargo.toml	metadata
+form_urlencoded	1.2.2	registry+https://github.com/rust-lang/crates.io-index	cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf	MIT OR Apache-2.0	registry/src/form_urlencoded-1.2.2/Cargo.toml	metadata
+fs-err	2.11.0	registry+https://github.com/rust-lang/crates.io-index	88a41f105fe1d5b6b34b2055e3dc59bb79b46b48b2040b9e6c7b4b5de097aa41	MIT/Apache-2.0	registry/src/fs-err-2.11.0/Cargo.toml	metadata
+futures-channel	0.3.32	registry+https://github.com/rust-lang/crates.io-index	07bbe89c50d7a535e539b8c17bc0b49bdb77747034daa8087407d655f3f7cc1d	MIT OR Apache-2.0	registry/src/futures-channel-0.3.32/Cargo.toml	metadata
+futures-core	0.3.32	registry+https://github.com/rust-lang/crates.io-index	7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d	MIT OR Apache-2.0	registry/src/futures-core-0.3.32/Cargo.toml	metadata
+futures-executor	0.3.32	registry+https://github.com/rust-lang/crates.io-index	baf29c38818342a3b26b5b923639e7b1f4a61fc5e76102d4b1981c6dc7a7579d	MIT OR Apache-2.0	registry/src/futures-executor-0.3.32/Cargo.toml	metadata
+futures-macro	0.3.32	registry+https://github.com/rust-lang/crates.io-index	e835b70203e41293343137df5c0664546da5745f82ec9b84d40be8336958447b	MIT OR Apache-2.0	registry/src/futures-macro-0.3.32/Cargo.toml	metadata
+futures-sink	0.3.32	registry+https://github.com/rust-lang/crates.io-index	c39754e157331b013978ec91992bde1ac089843443c49cbc7f46150b0fad0893	MIT OR Apache-2.0	registry/src/futures-sink-0.3.32/Cargo.toml	metadata
+futures-task	0.3.32	registry+https://github.com/rust-lang/crates.io-index	037711b3d59c33004d3856fbdc83b99d4ff37a24768fa1be9ce3538a1cde4393	MIT OR Apache-2.0	registry/src/futures-task-0.3.32/Cargo.toml	metadata
+futures-util	0.3.32	registry+https://github.com/rust-lang/crates.io-index	389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6	MIT OR Apache-2.0	registry/src/futures-util-0.3.32/Cargo.toml	metadata
+generic-array	0.14.7	registry+https://github.com/rust-lang/crates.io-index	85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a	MIT	registry/src/generic-array-0.14.7/Cargo.toml	metadata
+getrandom	0.2.17	registry+https://github.com/rust-lang/crates.io-index	ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0	MIT OR Apache-2.0	registry/src/getrandom-0.2.17/Cargo.toml	metadata
+ghash	0.5.1	registry+https://github.com/rust-lang/crates.io-index	f0d8a4362ccb29cb0b265253fb0a2728f592895ee6854fd9bc13f2ffda266ff1	Apache-2.0 OR MIT	registry/src/ghash-0.5.1/Cargo.toml	metadata
+gio-sys	0.22.0	registry+https://github.com/rust-lang/crates.io-index	64729ba2772c080448f9f966dba8f4456beeb100d8c28a865ef8a0f2ef4987e1	MIT	registry/src/gio-sys-0.22.0/Cargo.toml	metadata
+glib	0.22.2	registry+https://github.com/rust-lang/crates.io-index	16877c6e619447e0bcb6de326a42a8bd02b36328cfeeda210135425e576efa3d	MIT	registry/src/glib-0.22.2/Cargo.toml	metadata
+glib-macros	0.22.2	registry+https://github.com/rust-lang/crates.io-index	bda575994e3689b1bc12f89c3df621ead46ff292623b76b4710a3a5b79be54bb	MIT	registry/src/glib-macros-0.22.2/Cargo.toml	metadata
+glib-sys	0.22.0	registry+https://github.com/rust-lang/crates.io-index	48073e3b228419faa80b9b7f7122759d4ab2f44cd52a065fde7ca08f34c03147	MIT	registry/src/glib-sys-0.22.0/Cargo.toml	metadata
+glob	0.3.3	registry+https://github.com/rust-lang/crates.io-index	0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280	MIT OR Apache-2.0	registry/src/glob-0.3.3/Cargo.toml	metadata
+gobject-sys	0.22.0	registry+https://github.com/rust-lang/crates.io-index	18eda93f09d3778f38255b231b17ef67195013a592c91624a4daf8bead875565	MIT	registry/src/gobject-sys-0.22.0/Cargo.toml	metadata
+goblin	0.8.2	registry+https://github.com/rust-lang/crates.io-index	1b363a30c165f666402fe6a3024d3bec7ebc898f96a4a23bd1c99f8dbf3f4f47	MIT	registry/src/goblin-0.8.2/Cargo.toml	metadata
+gstreamer	0.25.1	registry+https://github.com/rust-lang/crates.io-index	ad8d6d77fae07708536f86a34ac15fc36c7e958ef7930b75119dba0242936f08	MIT OR Apache-2.0	registry/src/gstreamer-0.25.1/Cargo.toml	metadata
+gstreamer-app	0.25.0	registry+https://github.com/rust-lang/crates.io-index	714874829f75e805192ddc2bd130b9d7669ebc3ed0e8b106039dd3416cb82916	MIT OR Apache-2.0	registry/src/gstreamer-app-0.25.0/Cargo.toml	metadata
+gstreamer-app-sys	0.25.0	registry+https://github.com/rust-lang/crates.io-index	7a74a8211e5d7df2f45b612c284ddf56b92bdf4e879e8ed72e7c46dd0842e158	MIT	registry/src/gstreamer-app-sys-0.25.0/Cargo.toml	metadata
+gstreamer-base	0.25.0	registry+https://github.com/rust-lang/crates.io-index	c08353a8a382be9a49b15fb9c46b3abd6f8a6e6439e1eaedc87d08f1abdcfad1	MIT OR Apache-2.0	registry/src/gstreamer-base-0.25.0/Cargo.toml	metadata
+gstreamer-base-sys	0.25.0	registry+https://github.com/rust-lang/crates.io-index	6569606feeb89cfcf95a6476a64a0f0aec83fadcef0e91c24e576f7851ceac3a	MIT	registry/src/gstreamer-base-sys-0.25.0/Cargo.toml	metadata
+gstreamer-sys	0.25.0	registry+https://github.com/rust-lang/crates.io-index	85d09343b4c23d64b3ef35f1f644598860cc9a4617e7ccded141de97cd528608	MIT	registry/src/gstreamer-sys-0.25.0/Cargo.toml	metadata
+hashbrown	0.16.1	registry+https://github.com/rust-lang/crates.io-index	841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100	MIT OR Apache-2.0	registry/src/hashbrown-0.16.1/Cargo.toml	metadata
+heck	0.5.0	registry+https://github.com/rust-lang/crates.io-index	2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea	MIT OR Apache-2.0	registry/src/heck-0.5.0/Cargo.toml	metadata
+hex	0.4.3	registry+https://github.com/rust-lang/crates.io-index	7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70	MIT OR Apache-2.0	registry/src/hex-0.4.3/Cargo.toml	metadata
+http	1.5.0	registry+https://github.com/rust-lang/crates.io-index	918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0	MIT OR Apache-2.0	registry/src/http-1.5.0/Cargo.toml	metadata
+httparse	1.10.1	registry+https://github.com/rust-lang/crates.io-index	6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87	MIT OR Apache-2.0	registry/src/httparse-1.10.1/Cargo.toml	metadata
+indexmap	2.13.0	registry+https://github.com/rust-lang/crates.io-index	7714e70437a7dc3ac8eb7e6f8df75fd8eb422675fc7678aff7364301092b1017	Apache-2.0 OR MIT	registry/src/indexmap-2.13.0/Cargo.toml	metadata
+inout	0.1.4	registry+https://github.com/rust-lang/crates.io-index	879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01	MIT OR Apache-2.0	registry/src/inout-0.1.4/Cargo.toml	metadata
+is_terminal_polyfill	1.70.2	registry+https://github.com/rust-lang/crates.io-index	a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695	MIT OR Apache-2.0	registry/src/is_terminal_polyfill-1.70.2/Cargo.toml	metadata
+itertools	0.13.0	registry+https://github.com/rust-lang/crates.io-index	413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186	MIT OR Apache-2.0	registry/src/itertools-0.13.0/Cargo.toml	metadata
+itertools	0.14.0	registry+https://github.com/rust-lang/crates.io-index	2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285	MIT OR Apache-2.0	registry/src/itertools-0.14.0/Cargo.toml	metadata
+itertools	0.15.0	registry+https://github.com/rust-lang/crates.io-index	8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc	MIT OR Apache-2.0	registry/src/itertools-0.15.0/Cargo.toml	metadata
+itoa	1.0.17	registry+https://github.com/rust-lang/crates.io-index	92ecc6618181def0457392ccd0ee51198e065e016d1d527a7ac1b6dc7c1f09d2	MIT OR Apache-2.0	registry/src/itoa-1.0.17/Cargo.toml	metadata
+js-sys	0.3.91	registry+https://github.com/rust-lang/crates.io-index	b49715b7073f385ba4bc528e5747d02e66cb39c6146efb66b781f131f0fb399c	MIT OR Apache-2.0	registry/src/js-sys-0.3.91/Cargo.toml	metadata
+kstring	2.0.2	registry+https://github.com/rust-lang/crates.io-index	558bf9508a558512042d3095138b1f7b8fe90c5467d94f9f1da28b3731c5dbd1	MIT OR Apache-2.0	registry/src/kstring-2.0.2/Cargo.toml	metadata
+lazy_static	1.5.0	registry+https://github.com/rust-lang/crates.io-index	bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe	MIT OR Apache-2.0	registry/src/lazy_static-1.5.0/Cargo.toml	metadata
+libc	0.2.186	registry+https://github.com/rust-lang/crates.io-index	68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66	MIT OR Apache-2.0	registry/src/libc-0.2.186/Cargo.toml	metadata
+libloading	0.8.9	registry+https://github.com/rust-lang/crates.io-index	d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55	ISC	registry/src/libloading-0.8.9/Cargo.toml	metadata
+libm	0.2.16	registry+https://github.com/rust-lang/crates.io-index	b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981	MIT	registry/src/libm-0.2.16/Cargo.toml	metadata
+lock_api	0.4.14	registry+https://github.com/rust-lang/crates.io-index	224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965	MIT OR Apache-2.0	registry/src/lock_api-0.4.14/Cargo.toml	metadata
+log	0.4.29	registry+https://github.com/rust-lang/crates.io-index	5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897	MIT OR Apache-2.0	registry/src/log-0.4.29/Cargo.toml	metadata
+matchers	0.2.0	registry+https://github.com/rust-lang/crates.io-index	d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9	MIT	registry/src/matchers-0.2.0/Cargo.toml	metadata
+memchr	2.8.0	registry+https://github.com/rust-lang/crates.io-index	f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79	Unlicense OR MIT	registry/src/memchr-2.8.0/Cargo.toml	metadata
+minimal-lexical	0.2.1	registry+https://github.com/rust-lang/crates.io-index	68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a	MIT/Apache-2.0	registry/src/minimal-lexical-0.2.1/Cargo.toml	metadata
+mio	1.2.1	registry+https://github.com/rust-lang/crates.io-index	02bd0af71c67b473010cbbc60715ee815645a4dc942899111f494b4b737d6fda	MIT	registry/src/mio-1.2.1/Cargo.toml	metadata
+moonlight-common	0.1.0			GPL-3.0-or-later	Cargo.toml	metadata
+moonlight-common-bindings	0.1.0			GPL-3.0-or-later	bindings/Cargo.toml	metadata
+moonlight-common-sys	0.1.0			GPL-3.0-or-later	moonlight-common-sys/Cargo.toml	metadata
+muldiv	1.0.1	registry+https://github.com/rust-lang/crates.io-index	956787520e75e9bd233246045d19f42fb73242759cc57fba9611d940ae96d4b0	MIT	registry/src/muldiv-1.0.1/Cargo.toml	metadata
+nom	7.1.3	registry+https://github.com/rust-lang/crates.io-index	d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a	MIT	registry/src/nom-7.1.3/Cargo.toml	metadata
+nu-ansi-term	0.50.3	registry+https://github.com/rust-lang/crates.io-index	7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5	MIT	registry/src/nu-ansi-term-0.50.3/Cargo.toml	metadata
+num	0.4.3	registry+https://github.com/rust-lang/crates.io-index	35bd024e8b2ff75562e5f34e7f4905839deb4b22955ef5e73d2fea1b9813cb23	MIT OR Apache-2.0	registry/src/num-0.4.3/Cargo.toml	metadata
+num-bigint	0.4.6	registry+https://github.com/rust-lang/crates.io-index	a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9	MIT OR Apache-2.0	registry/src/num-bigint-0.4.6/Cargo.toml	metadata
+num-bigint-dig	0.8.6	registry+https://github.com/rust-lang/crates.io-index	e661dda6640fad38e827a6d4a310ff4763082116fe217f279885c97f511bb0b7	MIT/Apache-2.0	registry/src/num-bigint-dig-0.8.6/Cargo.toml	metadata
+num-complex	0.4.6	registry+https://github.com/rust-lang/crates.io-index	73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495	MIT OR Apache-2.0	registry/src/num-complex-0.4.6/Cargo.toml	metadata
+num-derive	0.4.2	registry+https://github.com/rust-lang/crates.io-index	ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202	MIT OR Apache-2.0	registry/src/num-derive-0.4.2/Cargo.toml	metadata
+num-integer	0.1.46	registry+https://github.com/rust-lang/crates.io-index	7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f	MIT OR Apache-2.0	registry/src/num-integer-0.1.46/Cargo.toml	metadata
+num-iter	0.1.45	registry+https://github.com/rust-lang/crates.io-index	1429034a0490724d0075ebb2bc9e875d6503c3cf69e235a8941aa757d83ef5bf	MIT OR Apache-2.0	registry/src/num-iter-0.1.45/Cargo.toml	metadata
+num-rational	0.4.2	registry+https://github.com/rust-lang/crates.io-index	f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824	MIT OR Apache-2.0	registry/src/num-rational-0.4.2/Cargo.toml	metadata
+num-traits	0.2.19	registry+https://github.com/rust-lang/crates.io-index	071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841	MIT OR Apache-2.0	registry/src/num-traits-0.2.19/Cargo.toml	metadata
+once_cell	1.21.3	registry+https://github.com/rust-lang/crates.io-index	42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d	MIT OR Apache-2.0	registry/src/once_cell-1.21.3/Cargo.toml	metadata
+opaque-debug	0.3.1	registry+https://github.com/rust-lang/crates.io-index	c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381	MIT OR Apache-2.0	registry/src/opaque-debug-0.3.1/Cargo.toml	metadata
+openssl-src	300.5.3+3.5.4	registry+https://github.com/rust-lang/crates.io-index	dc6bad8cd0233b63971e232cc9c5e83039375b8586d2312f31fda85db8f888c2	MIT/Apache-2.0	registry/src/openssl-src-300.5.3+3.5.4/Cargo.toml	metadata
+openssl-sys	0.9.109	registry+https://github.com/rust-lang/crates.io-index	90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571	MIT	registry/src/openssl-sys-0.9.109/Cargo.toml	metadata
+option-operations	0.6.1	registry+https://github.com/rust-lang/crates.io-index	aca39cf52b03268400c16eeb9b56382ea3c3353409309b63f5c8f0b1faf42754	MIT/Apache-2.0	registry/src/option-operations-0.6.1/Cargo.toml	metadata
+parking_lot	0.12.5	registry+https://github.com/rust-lang/crates.io-index	93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a	MIT OR Apache-2.0	registry/src/parking_lot-0.12.5/Cargo.toml	metadata
+parking_lot_core	0.9.12	registry+https://github.com/rust-lang/crates.io-index	2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1	MIT OR Apache-2.0	registry/src/parking_lot_core-0.9.12/Cargo.toml	metadata
+pastey	0.2.1	registry+https://github.com/rust-lang/crates.io-index	b867cad97c0791bbd3aaa6472142568c6c9e8f71937e98379f584cfb0cf35bec	MIT OR Apache-2.0	registry/src/pastey-0.2.1/Cargo.toml	metadata
+pem	3.0.6	registry+https://github.com/rust-lang/crates.io-index	1d30c53c26bc5b31a98cd02d20f25a7c8567146caf63ed593a9d87b2775291be	MIT	registry/src/pem-3.0.6/Cargo.toml	metadata
+pem-rfc7468	0.7.0	registry+https://github.com/rust-lang/crates.io-index	88b39c9bfcfc231068454382784bb460aae594343fb030d46e9f50a645418412	Apache-2.0 OR MIT	registry/src/pem-rfc7468-0.7.0/Cargo.toml	metadata
+percent-encoding	2.3.2	registry+https://github.com/rust-lang/crates.io-index	9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220	MIT OR Apache-2.0	registry/src/percent-encoding-2.3.2/Cargo.toml	metadata
+pin-project-lite	0.2.17	registry+https://github.com/rust-lang/crates.io-index	a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd	Apache-2.0 OR MIT	registry/src/pin-project-lite-0.2.17/Cargo.toml	metadata
+pkcs1	0.7.5	registry+https://github.com/rust-lang/crates.io-index	c8ffb9f10fa047879315e6625af03c164b16962a5368d724ed16323b68ace47f	Apache-2.0 OR MIT	registry/src/pkcs1-0.7.5/Cargo.toml	metadata
+pkcs8	0.10.2	registry+https://github.com/rust-lang/crates.io-index	f950b2377845cebe5cf8b5165cb3cc1a5e0fa5cfa3e1f7f55707d8fd82e0a7b7	Apache-2.0 OR MIT	registry/src/pkcs8-0.10.2/Cargo.toml	metadata
+pkg-config	0.3.32	registry+https://github.com/rust-lang/crates.io-index	7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c	MIT OR Apache-2.0	registry/src/pkg-config-0.3.32/Cargo.toml	metadata
+plain	0.2.3	registry+https://github.com/rust-lang/crates.io-index	b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6	MIT/Apache-2.0	registry/src/plain-0.2.3/Cargo.toml	metadata
+polyval	0.6.2	registry+https://github.com/rust-lang/crates.io-index	9d1fe60d06143b2430aa532c94cfe9e29783047f06c0d7fd359a9a51b729fa25	Apache-2.0 OR MIT	registry/src/polyval-0.6.2/Cargo.toml	metadata
+ppv-lite86	0.2.21	registry+https://github.com/rust-lang/crates.io-index	85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9	MIT OR Apache-2.0	registry/src/ppv-lite86-0.2.21/Cargo.toml	metadata
+prettyplease	0.2.37	registry+https://github.com/rust-lang/crates.io-index	479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b	MIT OR Apache-2.0	registry/src/prettyplease-0.2.37/Cargo.toml	metadata
+printf-compat	0.5.0	registry+https://github.com/rust-lang/crates.io-index	a39aa116139934158266a4ff5b40cca9c7c06b525b3f11c2562f897430a52685	MIT OR Apache-2.0	registry/src/printf-compat-0.5.0/Cargo.toml	metadata
+proc-macro2	1.0.106	registry+https://github.com/rust-lang/crates.io-index	8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934	MIT OR Apache-2.0	registry/src/proc-macro2-1.0.106/Cargo.toml	metadata
+quote	1.0.45	registry+https://github.com/rust-lang/crates.io-index	41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924	MIT OR Apache-2.0	registry/src/quote-1.0.45/Cargo.toml	metadata
+rand	0.8.5	registry+https://github.com/rust-lang/crates.io-index	34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404	MIT OR Apache-2.0	registry/src/rand-0.8.5/Cargo.toml	metadata
+rand_chacha	0.3.1	registry+https://github.com/rust-lang/crates.io-index	e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88	MIT OR Apache-2.0	registry/src/rand_chacha-0.3.1/Cargo.toml	metadata
+rand_core	0.6.4	registry+https://github.com/rust-lang/crates.io-index	ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c	MIT OR Apache-2.0	registry/src/rand_core-0.6.4/Cargo.toml	metadata
+rayon	1.11.0	registry+https://github.com/rust-lang/crates.io-index	368f01d005bf8fd9b1206fb6fa653e6c4a81ceb1466406b81792d87c5677a58f	MIT OR Apache-2.0	registry/src/rayon-1.11.0/Cargo.toml	metadata
+rayon-core	1.13.0	registry+https://github.com/rust-lang/crates.io-index	22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91	MIT OR Apache-2.0	registry/src/rayon-core-1.13.0/Cargo.toml	metadata
+regex	1.12.3	registry+https://github.com/rust-lang/crates.io-index	e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276	MIT OR Apache-2.0	registry/src/regex-1.12.3/Cargo.toml	metadata
+regex-automata	0.4.14	registry+https://github.com/rust-lang/crates.io-index	6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f	MIT OR Apache-2.0	registry/src/regex-automata-0.4.14/Cargo.toml	metadata
+regex-syntax	0.8.10	registry+https://github.com/rust-lang/crates.io-index	dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a	MIT OR Apache-2.0	registry/src/regex-syntax-0.8.10/Cargo.toml	metadata
+ring	0.17.14	registry+https://github.com/rust-lang/crates.io-index	a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7	Apache-2.0 AND ISC	registry/src/ring-0.17.14/Cargo.toml	metadata
+roxmltree	0.21.1	registry+https://github.com/rust-lang/crates.io-index	f1964b10c76125c36f8afe190065a4bf9a87bf324842c05701330bba9f1cacbb	MIT OR Apache-2.0	registry/src/roxmltree-0.21.1/Cargo.toml	metadata
+rsa	0.9.10	registry+https://github.com/rust-lang/crates.io-index	b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d	MIT OR Apache-2.0	registry/src/rsa-0.9.10/Cargo.toml	metadata
+rustc-hash	2.1.1	registry+https://github.com/rust-lang/crates.io-index	357703d41365b4b27c590e3ed91eabb1b663f07c4c084095e60cbed4362dff0d	Apache-2.0 OR MIT	registry/src/rustc-hash-2.1.1/Cargo.toml	metadata
+rustls	0.23.46	registry+https://github.com/rust-lang/crates.io-index	48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf	Apache-2.0 OR ISC OR MIT	registry/src/rustls-0.23.46/Cargo.toml	metadata
+rustls-pki-types	1.14.0	registry+https://github.com/rust-lang/crates.io-index	be040f8b0a225e40375822a563fa9524378b9d63112f53e19ffff34df5d33fdd	MIT OR Apache-2.0	registry/src/rustls-pki-types-1.14.0/Cargo.toml	metadata
+rustls-webpki	0.103.17	registry+https://github.com/rust-lang/crates.io-index	e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5	ISC	registry/src/rustls-webpki-0.103.17/Cargo.toml	metadata
+rustversion	1.0.22	registry+https://github.com/rust-lang/crates.io-index	b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d	MIT OR Apache-2.0	registry/src/rustversion-1.0.22/Cargo.toml	metadata
+rusty_enet	0.4.0	registry+https://github.com/rust-lang/crates.io-index	e1c0b43e27d8d86bb3a15b9eac232b6d78a06afee258a9861deb5a0d15b65c33	MIT	registry/src/rusty_enet-0.4.0/Cargo.toml	metadata
+sans-io-time	0.2.0	registry+https://github.com/rust-lang/crates.io-index	6e1c4baf93f2fbecd194191bdb8b911b14f37ae35f0d1e1cbfb4cb6e067e8c52	MIT	registry/src/sans-io-time-0.2.0/Cargo.toml	metadata
+scopeguard	1.2.0	registry+https://github.com/rust-lang/crates.io-index	94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49	MIT OR Apache-2.0	registry/src/scopeguard-1.2.0/Cargo.toml	metadata
+scroll	0.12.0	registry+https://github.com/rust-lang/crates.io-index	6ab8598aa408498679922eff7fa985c25d58a90771bd6be794434c5277eab1a6	MIT	registry/src/scroll-0.12.0/Cargo.toml	metadata
+scroll_derive	0.12.1	registry+https://github.com/rust-lang/crates.io-index	1783eabc414609e28a5ba76aee5ddd52199f7107a0b24c2e9746a1ecc34a683d	MIT	registry/src/scroll_derive-0.12.1/Cargo.toml	metadata
+sdp-types	0.1.8	registry+https://github.com/rust-lang/crates.io-index	9bb6c636ace20de73fb9536017f9ef069b258308a6c341a4aaf3d2fd11afc570	MIT	registry/src/sdp-types-0.1.8/Cargo.toml	metadata
+semver	1.0.28	registry+https://github.com/rust-lang/crates.io-index	8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd	MIT OR Apache-2.0	registry/src/semver-1.0.28/Cargo.toml	metadata
+serde	1.0.228	registry+https://github.com/rust-lang/crates.io-index	9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e	MIT OR Apache-2.0	registry/src/serde-1.0.228/Cargo.toml	metadata
+serde_core	1.0.228	registry+https://github.com/rust-lang/crates.io-index	41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad	MIT OR Apache-2.0	registry/src/serde_core-1.0.228/Cargo.toml	metadata
+serde_derive	1.0.228	registry+https://github.com/rust-lang/crates.io-index	d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79	MIT OR Apache-2.0	registry/src/serde_derive-1.0.228/Cargo.toml	metadata
+serde_json	1.0.150	registry+https://github.com/rust-lang/crates.io-index	e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9	MIT OR Apache-2.0	registry/src/serde_json-1.0.150/Cargo.toml	metadata
+serde_spanned	1.0.4	registry+https://github.com/rust-lang/crates.io-index	f8bbf91e5a4d6315eee45e704372590b30e260ee83af6639d64557f51b067776	MIT OR Apache-2.0	registry/src/serde_spanned-1.0.4/Cargo.toml	metadata
+sha1	0.10.6	registry+https://github.com/rust-lang/crates.io-index	e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba	MIT OR Apache-2.0	registry/src/sha1-0.10.6/Cargo.toml	metadata
+sha2	0.10.9	registry+https://github.com/rust-lang/crates.io-index	a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283	MIT OR Apache-2.0	registry/src/sha2-0.10.9/Cargo.toml	metadata
+sharded-slab	0.1.7	registry+https://github.com/rust-lang/crates.io-index	f40ca3c46823713e0d4209592e8d6e826aa57e928f09752619fc696c499637f6	MIT	registry/src/sharded-slab-0.1.7/Cargo.toml	metadata
+shlex	1.3.0	registry+https://github.com/rust-lang/crates.io-index	0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64	MIT OR Apache-2.0	registry/src/shlex-1.3.0/Cargo.toml	metadata
+signature	2.2.0	registry+https://github.com/rust-lang/crates.io-index	77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de	Apache-2.0 OR MIT	registry/src/signature-2.2.0/Cargo.toml	metadata
+siphasher	1.0.3	registry+https://github.com/rust-lang/crates.io-index	8ee5873ec9cce0195efcb7a4e9507a04cd49aec9c83d0389df45b1ef7ba2e649	MIT/Apache-2.0	registry/src/siphasher-1.0.3/Cargo.toml	metadata
+slab	0.4.12	registry+https://github.com/rust-lang/crates.io-index	0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5	MIT	registry/src/slab-0.4.12/Cargo.toml	metadata
+smallvec	1.15.1	registry+https://github.com/rust-lang/crates.io-index	67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03	MIT OR Apache-2.0	registry/src/smallvec-1.15.1/Cargo.toml	metadata
+smawk	0.3.2	registry+https://github.com/rust-lang/crates.io-index	b7c388c1b5e93756d0c740965c41e8822f866621d41acbdf6336a6a168f8840c	MIT	registry/src/smawk-0.3.2/Cargo.toml	metadata
+socket2	0.6.5	registry+https://github.com/rust-lang/crates.io-index	c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4	MIT OR Apache-2.0	registry/src/socket2-0.6.5/Cargo.toml	metadata
+spin	0.9.8	registry+https://github.com/rust-lang/crates.io-index	6980e8d7511241f8acf4aebddbb1ff938df5eebe98691418c4468d0b72a96a67	MIT	registry/src/spin-0.9.8/Cargo.toml	metadata
+spki	0.7.3	registry+https://github.com/rust-lang/crates.io-index	d91ed6c858b01f942cd56b37a94b3e0a1798290327d1236e4d9cf4eaca44d29d	Apache-2.0 OR MIT	registry/src/spki-0.7.3/Cargo.toml	metadata
+static_assertions	1.1.0	registry+https://github.com/rust-lang/crates.io-index	a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f	MIT OR Apache-2.0	registry/src/static_assertions-1.1.0/Cargo.toml	metadata
+strsim	0.11.1	registry+https://github.com/rust-lang/crates.io-index	7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f	MIT	registry/src/strsim-0.11.1/Cargo.toml	metadata
+subtle	2.6.1	registry+https://github.com/rust-lang/crates.io-index	13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292	BSD-3-Clause	registry/src/subtle-2.6.1/Cargo.toml	metadata
+syn	2.0.117	registry+https://github.com/rust-lang/crates.io-index	e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99	MIT OR Apache-2.0	registry/src/syn-2.0.117/Cargo.toml	metadata
+system-deps	7.0.7	registry+https://github.com/rust-lang/crates.io-index	48c8f33736f986f16d69b6cb8b03f55ddcad5c41acc4ccc39dd88e84aa805e7f	MIT OR Apache-2.0	registry/src/system-deps-7.0.7/Cargo.toml	metadata
+target-lexicon	0.13.3	registry+https://github.com/rust-lang/crates.io-index	df7f62577c25e07834649fc3b39fafdc597c0a3527dc1c60129201ccfcbaa50c	Apache-2.0 WITH LLVM-exception	registry/src/target-lexicon-0.13.3/Cargo.toml	metadata
+tempfile	3.27.0	registry+https://github.com/rust-lang/crates.io-index	32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd	MIT OR Apache-2.0	registry/src/tempfile-3.27.0/Cargo.toml	metadata
+textwrap	0.16.2	registry+https://github.com/rust-lang/crates.io-index	c13547615a44dc9c452a8a534638acdf07120d4b6847c8178705da06306a3057	MIT	registry/src/textwrap-0.16.2/Cargo.toml	metadata
+thiserror	2.0.18	registry+https://github.com/rust-lang/crates.io-index	4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4	MIT OR Apache-2.0	registry/src/thiserror-2.0.18/Cargo.toml	metadata
+thiserror-impl	2.0.18	registry+https://github.com/rust-lang/crates.io-index	ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5	MIT OR Apache-2.0	registry/src/thiserror-impl-2.0.18/Cargo.toml	metadata
+thread-id	5.1.0	registry+https://github.com/rust-lang/crates.io-index	2010d27add3f3240c1fef7959f46c814487b216baee662af53be645ba7831c07	MIT OR Apache-2.0	registry/src/thread-id-5.1.0/Cargo.toml	metadata
+thread_local	1.1.9	registry+https://github.com/rust-lang/crates.io-index	f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185	MIT OR Apache-2.0	registry/src/thread_local-1.1.9/Cargo.toml	metadata
+tls_codec	0.4.2	registry+https://github.com/rust-lang/crates.io-index	0de2e01245e2bb89d6f05801c564fa27624dbd7b1846859876c7dad82e90bf6b	Apache-2.0 OR MIT	registry/src/tls_codec-0.4.2/Cargo.toml	metadata
+tls_codec_derive	0.4.2	registry+https://github.com/rust-lang/crates.io-index	2d2e76690929402faae40aebdda620a2c0e25dd6d3b9afe48867dfd95991f4bd	Apache-2.0 OR MIT	registry/src/tls_codec_derive-0.4.2/Cargo.toml	metadata
+tokio	1.52.3	registry+https://github.com/rust-lang/crates.io-index	8fc7f01b389ac15039e4dc9531aa973a135d7a4135281b12d7c1bc79fd57fffe	MIT	registry/src/tokio-1.52.3/Cargo.toml	metadata
+tokio-macros	2.7.0	registry+https://github.com/rust-lang/crates.io-index	385a6cb71ab9ab790c5fe8d67f1645e6c450a7ce006a33de03daa956cf70a496	MIT	registry/src/tokio-macros-2.7.0/Cargo.toml	metadata
+toml	0.9.12+spec-1.1.0	registry+https://github.com/rust-lang/crates.io-index	cf92845e79fc2e2def6a5d828f0801e29a2f8acc037becc5ab08595c7d5e9863	MIT OR Apache-2.0	registry/src/toml-0.9.12+spec-1.1.0/Cargo.toml	metadata
+toml_datetime	0.7.5+spec-1.1.0	registry+https://github.com/rust-lang/crates.io-index	92e1cfed4a3038bc5a127e35a2d360f145e1f4b971b551a2ba5fd7aedf7e1347	MIT OR Apache-2.0	registry/src/toml_datetime-0.7.5+spec-1.1.0/Cargo.toml	metadata
+toml_parser	1.0.9+spec-1.1.0	registry+https://github.com/rust-lang/crates.io-index	702d4415e08923e7e1ef96cd5727c0dfed80b4d2fa25db9647fe5eb6f7c5a4c4	MIT OR Apache-2.0	registry/src/toml_parser-1.0.9+spec-1.1.0/Cargo.toml	metadata
+toml_writer	1.0.6+spec-1.1.0	registry+https://github.com/rust-lang/crates.io-index	ab16f14aed21ee8bfd8ec22513f7287cd4a91aa92e44edfe2c17ddd004e92607	MIT OR Apache-2.0	registry/src/toml_writer-1.0.6+spec-1.1.0/Cargo.toml	metadata
+tracing	0.1.44	registry+https://github.com/rust-lang/crates.io-index	63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100	MIT	registry/src/tracing-0.1.44/Cargo.toml	metadata
+tracing-attributes	0.1.31	registry+https://github.com/rust-lang/crates.io-index	7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da	MIT	registry/src/tracing-attributes-0.1.31/Cargo.toml	metadata
+tracing-core	0.1.36	registry+https://github.com/rust-lang/crates.io-index	db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a	MIT	registry/src/tracing-core-0.1.36/Cargo.toml	metadata
+tracing-log	0.2.0	registry+https://github.com/rust-lang/crates.io-index	ee855f1f400bd0e5c02d150ae5de3840039a3f54b025156404e34c23c03f47c3	MIT	registry/src/tracing-log-0.2.0/Cargo.toml	metadata
+tracing-subscriber	0.3.23	registry+https://github.com/rust-lang/crates.io-index	cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319	MIT	registry/src/tracing-subscriber-0.3.23/Cargo.toml	metadata
+typenum	1.20.1	registry+https://github.com/rust-lang/crates.io-index	b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20	MIT OR Apache-2.0	registry/src/typenum-1.20.1/Cargo.toml	metadata
+unicode-ident	1.0.24	registry+https://github.com/rust-lang/crates.io-index	e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75	(MIT OR Apache-2.0) AND Unicode-3.0	registry/src/unicode-ident-1.0.24/Cargo.toml	metadata
+uniffi	0.31.1	registry+https://github.com/rust-lang/crates.io-index	dc5f2297ee5b893405bed1a6929faec4713a061df158ecf5198089f23910d470	MPL-2.0	registry/src/uniffi-0.31.1/Cargo.toml	metadata
+uniffi-bindgen	0.1.0				bindings/uniffi-bindgen/Cargo.toml	metadata
+uniffi_bindgen	0.31.1	registry+https://github.com/rust-lang/crates.io-index	8bc0c60a9607e7ab77a2ad47ec5530178015014839db25af7512447d2238016c	MPL-2.0	registry/src/uniffi_bindgen-0.31.1/Cargo.toml	metadata
+uniffi_core	0.31.1	registry+https://github.com/rust-lang/crates.io-index	77baf5d539fe2e1ad6805e942dbc5dbdeb2b83eb5f2b3a6535d422ca4b02a12f	MPL-2.0	registry/src/uniffi_core-0.31.1/Cargo.toml	metadata
+uniffi_internal_macros	0.31.1	registry+https://github.com/rust-lang/crates.io-index	b4b42137524f4be6400fcaca9d02c1d4ecb6ad917e4013c0b93235526d8396e5	MPL-2.0	registry/src/uniffi_internal_macros-0.31.1/Cargo.toml	metadata
+uniffi_macros	0.31.1	registry+https://github.com/rust-lang/crates.io-index	d9273ec45330d8fe9a3701b7b983cea7a4e218503359831967cb95d26b873561	MPL-2.0	registry/src/uniffi_macros-0.31.1/Cargo.toml	metadata
+uniffi_meta	0.31.1	registry+https://github.com/rust-lang/crates.io-index	431d2f443e7828a6c29d188de98b6771a6491ee98bba2d4372643bf93f988a18	MPL-2.0	registry/src/uniffi_meta-0.31.1/Cargo.toml	metadata
+uniffi_pipeline	0.31.1	registry+https://github.com/rust-lang/crates.io-index	761ef74f6175e15603d0424cc5f98854c5baccfe7bf4ccb08e5816f9ab8af689	MPL-2.0	registry/src/uniffi_pipeline-0.31.1/Cargo.toml	metadata
+uniffi_udl	0.31.1	registry+https://github.com/rust-lang/crates.io-index	68773ec0e1c067b6505a73bbf6a5782f31a7f9209333a0df97b87565c46bf370	MPL-2.0	registry/src/uniffi_udl-0.31.1/Cargo.toml	metadata
+universal-hash	0.5.1	registry+https://github.com/rust-lang/crates.io-index	fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea	MIT OR Apache-2.0	registry/src/universal-hash-0.5.1/Cargo.toml	metadata
+untrusted	0.9.0	registry+https://github.com/rust-lang/crates.io-index	8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1	ISC	registry/src/untrusted-0.9.0/Cargo.toml	metadata
+utf8parse	0.2.2	registry+https://github.com/rust-lang/crates.io-index	06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821	Apache-2.0 OR MIT	registry/src/utf8parse-0.2.2/Cargo.toml	metadata
+uuid	1.23.4	registry+https://github.com/rust-lang/crates.io-index	bf80a72845275afea99e7f2b434723d3bc7e38470fcd1c7ed39a599c73319a53	Apache-2.0 OR MIT	registry/src/uuid-1.23.4/Cargo.toml	metadata
+vcpkg	0.2.15	registry+https://github.com/rust-lang/crates.io-index	accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426	MIT/Apache-2.0	registry/src/vcpkg-0.2.15/Cargo.toml	metadata
+venator	1.1.0	registry+https://github.com/rust-lang/crates.io-index	4388f525ca0ed2130afb922dd783cc5169fa7f6083a928ad471bd0f99b512505	MIT	registry/src/venator-1.1.0/Cargo.toml	metadata
+version-compare	0.2.1	registry+https://github.com/rust-lang/crates.io-index	03c2856837ef78f57382f06b2b8563a2f512f7185d732608fd9176cb3b8edf0e	MIT	registry/src/version-compare-0.2.1/Cargo.toml	metadata
+version_check	0.9.5	registry+https://github.com/rust-lang/crates.io-index	0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a	MIT/Apache-2.0	registry/src/version_check-0.9.5/Cargo.toml	metadata
+wasm-bindgen	0.2.114	registry+https://github.com/rust-lang/crates.io-index	6532f9a5c1ece3798cb1c2cfdba640b9b3ba884f5db45973a6f442510a87d38e	MIT OR Apache-2.0	registry/src/wasm-bindgen-0.2.114/Cargo.toml	metadata
+wasm-bindgen-macro	0.2.114	registry+https://github.com/rust-lang/crates.io-index	18a2d50fcf105fb33bb15f00e7a77b772945a2ee45dcf454961fd843e74c18e6	MIT OR Apache-2.0	registry/src/wasm-bindgen-macro-0.2.114/Cargo.toml	metadata
+wasm-bindgen-macro-support	0.2.114	registry+https://github.com/rust-lang/crates.io-index	03ce4caeaac547cdf713d280eda22a730824dd11e6b8c3ca9e42247b25c631e3	MIT OR Apache-2.0	registry/src/wasm-bindgen-macro-support-0.2.114/Cargo.toml	metadata
+wasm-bindgen-shared	0.2.114	registry+https://github.com/rust-lang/crates.io-index	75a326b8c223ee17883a4251907455a2431acc2791c98c26279376490c378c16	MIT OR Apache-2.0	registry/src/wasm-bindgen-shared-0.2.114/Cargo.toml	metadata
+weedle2	5.0.0	registry+https://github.com/rust-lang/crates.io-index	998d2c24ec099a87daf9467808859f9d82b61f1d9c9701251aea037f514eae0e	MIT	registry/src/weedle2-5.0.0/Cargo.toml	metadata
+winnow	0.7.14	registry+https://github.com/rust-lang/crates.io-index	5a5364e9d77fcdeeaa6062ced926ee3381faa2ee02d3eb83a5c27a8825540829	MIT	registry/src/winnow-0.7.14/Cargo.toml	metadata
+x509-cert	0.2.5	registry+https://github.com/rust-lang/crates.io-index	1301e935010a701ae5f8655edc0ad17c44bad3ac5ce8c39185f75453b720ae94	Apache-2.0 OR MIT	registry/src/x509-cert-0.2.5/Cargo.toml	metadata
+zerocopy	0.8.40	registry+https://github.com/rust-lang/crates.io-index	a789c6e490b576db9f7e6b6d661bcc9799f7c0ac8352f56ea20193b2681532e5	BSD-2-Clause OR Apache-2.0 OR MIT	registry/src/zerocopy-0.8.40/Cargo.toml	metadata
+zeroize	1.8.2	registry+https://github.com/rust-lang/crates.io-index	b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0	Apache-2.0 OR MIT	registry/src/zeroize-1.8.2/Cargo.toml	metadata
+zeroize_derive	1.4.3	registry+https://github.com/rust-lang/crates.io-index	85a5b4158499876c763cb03bc4e49185d3cccbabb15b33c627f7884f43db852e	Apache-2.0 OR MIT	registry/src/zeroize_derive-1.4.3/Cargo.toml	metadata
+zmij	1.0.21	registry+https://github.com/rust-lang/crates.io-index	b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa	MIT	registry/src/zmij-1.0.21/Cargo.toml	metadata

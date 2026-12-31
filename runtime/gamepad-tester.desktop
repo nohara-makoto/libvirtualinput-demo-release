@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Gamepad Tester
+Comment=SDL2 gamepad/controller tester (buttons, axes, accel/gyro, rumble)
+Exec=gamepad_tester
+Icon=input-gaming
+Terminal=false
+Categories=Game;Development;
+Keywords=gamepad;controller;rumble;test;SDL;

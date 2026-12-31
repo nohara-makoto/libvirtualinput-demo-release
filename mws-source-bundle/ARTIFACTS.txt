@@ -1,0 +1,21 @@
+# MWS v3.1.0 fixed release artifacts
+
+`fetch.sh` downloads only the official fixed release archive, verifies its
+SHA256, and labels it as a binary artifact (not source). It does not download
+the old recipe tarball; the old recipe-only archive is history and is not a
+build input.
+
+| artifact | size | SHA256 | role |
+|---|---:|---|---|
+| `moonlight-web-x86_64-unknown-linux-gnu.tar.gz` | 10,074,616 | `58340917c8741d993421b28f1464be4c55715c06f2f01af79c2bc0267bb0e8aa` | official fixed release binary asset (not source) |
+
+Archive contents: 25 app files = `package/web-server` + 24 static files
+(incl. `manifest.json` and one `.wasm`). “static24” is the count of static web
+assets, not an ELF static-link claim. `web-server` is ELF 64-bit LSB PIE
+x86-64, dynamically linked, BuildID `49ced3a40629d7f00716fd9a4bb3f7c2e92d0802`,
+NEEDED 4, not stripped.
+
+The old recipe tarball
+`mws-recipe-candidate-source.tar.gz` (69,175 B / `bd9a46aa…`) is recipe-only
+history; it is not presented as reproducing the current candidate and is not
+used by this fetch/build control.

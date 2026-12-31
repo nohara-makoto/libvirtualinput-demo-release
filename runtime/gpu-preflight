@@ -1,0 +1,141 @@
+#!/bin/sh
+# SPDX-License-Identifier: MPL-2.0
+# gpu-preflight — actual GPU usability probe for the unified image.
+#
+# Runs inside the container as the unprivileged runtime user.  It does not
+# treat library presence as proof; it checks device access and, when a
+# Wayland compositor is available, asks EGL/GL (and optionally Vulkan)
+# which renderer/device is actually active.  The post-Sunshine check
+# additionally verifies NVENC H.264/HEVC and capture.
+#
+# Output:
+#   PREFLIGHT_RESULT=gpu|cpu|inconclusive
+#   PREFLIGHT_REASON=<stable token>
+#   PREFLIGHT_DETAIL=<short detail>
+# Exit: 0=gpu, 1=cpu, 3=inconclusive.
+#
+# This is a diagnostic/probe tool, not a product API.  It never changes
+# mode or starts/falls back by itself.
+
+set -u
+MODE=auto
+WAYLAND=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --mode) MODE="${2:-auto}"; shift 2 ;;
+        --wayland) WAYLAND=1; shift ;;
+        --help|-h)
+            echo "usage: $0 [--mode auto|cpu|gpu] [--wayland]"
+            exit 0 ;;
+        *) echo "unknown argument: $1" >&2; exit 64 ;;
+    esac
+done
+
+out() {
+    # $1=result $2=reason $3=detail
+    printf 'PREFLIGHT_RESULT=%s\nPREFLIGHT_REASON=%s\nPREFLIGHT_DETAIL=%s\n' "$1" "$2" "${3:-}"
+    [ "$1" = gpu ] && exit 0
+    [ "$1" = cpu ] && exit 1
+    exit 3
+}
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+if [ "$MODE" = cpu ]; then
+    out cpu explicit_cpu "LVI_ACCELERATION=cpu forces software path"
+fi
+
+# Required NVIDIA device nodes for the tested function set.  DRM cards are
+# required for Wayland/GL; nvidia0/nvidiactl/nvidia-uvm for offscreen EGL/
+# Vulkan/NVENC.  Missing any of these means the GPU path is not usable.
+missing=""
+for d in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/dri/card0 /dev/dri/renderD128; do
+    if [ ! -e "$d" ]; then missing="$missing $d"; fi
+done
+if [ -n "$missing" ]; then
+    out cpu no_device_nodes "missing:$missing"
+fi
+
+# Access checks as the runtime user.  keep-groups/crun should grant the
+# needed group/permissions; a read-only device is not usable for rendering.
+for d in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/dri/card0 /dev/dri/renderD128; do
+    if [ ! -r "$d" ] && [ ! -w "$d" ]; then
+        out cpu device_not_accessible "$d"
+    fi
+done
+
+WAYLAND_SOCK="${WAYLAND_DISPLAY:-}"
+if [ "$WAYLAND" = 1 ]; then
+    if [ -z "$WAYLAND_SOCK" ] || [ ! -S "${XDG_RUNTIME_DIR:-/tmp/wlhome/xdg}/$WAYLAND_SOCK" ]; then
+        # Try the first Wayland socket if WAYLAND_DISPLAY is unset/stale.
+        for f in "${XDG_RUNTIME_DIR:-/tmp/wlhome/xdg}"/wayland-*; do
+            case "$f" in *.lock) continue;; esac
+            if [ -S "$f" ]; then WAYLAND_SOCK="${f##*/}"; break; fi
+        done
+    fi
+    if [ -n "$WAYLAND_SOCK" ]; then
+        export WAYLAND_DISPLAY="$WAYLAND_SOCK"
+    fi
+fi
+
+# If a Wayland compositor is available, use EGL/GL on it.  This is the
+# strongest pre-Sunshine check: it must select NVIDIA, not llvmpipe/Mesa.
+if have eglinfo; then
+    if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -S "${XDG_RUNTIME_DIR:-/tmp/wlhome/xdg}/$WAYLAND_DISPLAY" ]; then
+        EGL_OUT="$(timeout 10 eglinfo -B 2>&1 || true)"
+        if printf '%s\n' "$EGL_OUT" | grep -qi 'NVIDIA'; then
+            if printf '%s\n' "$EGL_OUT" | grep -qiE 'OpenGL|OpenGL ES'; then
+                out gpu egl_nvidia "EGL/GL vendor NVIDIA"
+            fi
+        fi
+        if printf '%s\n' "$EGL_OUT" | grep -qiE 'llvmpipe|softpipe|swrast'; then
+            out cpu egl_software "EGL/GL renderer is software (llvmpipe/softpipe/swrast)"
+        fi
+        if printf '%s\n' "$EGL_OUT" | grep -qi 'NVIDIA'; then
+            out gpu egl_nvidia_incomplete "EGL vendor NVIDIA but GL version/context not confirmed"
+        fi
+    fi
+fi
+
+# Optional Vulkan device check (headless/offscreen).  If it reports an
+# NVIDIA device, that is positive evidence.  If it reports a different
+# vendor/device, the GPU path is not usable.
+if have vulkaninfo; then
+    VK_OUT="$(timeout 10 vulkaninfo --summary 2>&1 || true)"
+    if printf '%s\n' "$VK_OUT" | grep -qi 'NVIDIA'; then
+        if printf '%s\n' "$VK_OUT" | grep -qi 'deviceName'; then
+            out gpu vulkan_nvidia "Vulkan device NVIDIA"
+        fi
+    fi
+    if printf '%s\n' "$VK_OUT" | grep -qiE 'llvmpipe|softpipe|swrast'; then
+        out cpu vulkan_software "Vulkan device is software"
+    fi
+fi
+
+# If nvidia-smi exists, it must see a GPU.  Its absence is not fatal:
+# CDI/toolkit may not inject the utility, and EGL/VM checks above are
+# authoritative when available.
+if have nvidia-smi; then
+    if ! nvidia-smi -L >/tmp/gpu-preflight-nvidia-smi.txt 2>&1; then
+        out cpu nvidia_smi_failed "nvidia-smi could not list GPUs"
+    fi
+    if ! grep -q '^GPU' /tmp/gpu-preflight-nvidia-smi.txt 2>/dev/null; then
+        out cpu nvidia_smi_no_gpu "nvidia-smi listed no GPU"
+    fi
+fi
+
+# If Wayland is available, confirm a capture path exists (DMA-BUF or SHM).
+if [ "$WAYLAND" = 1 ] && [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    if have wayland-info; then
+        WI="$(timeout 10 wayland-info 2>&1 || true)"
+        if ! printf '%s\n' "$WI" | grep -q 'zwlr_screencopy_manager_v1'; then
+            out cpu no_wlr_screencopy "compositor lacks zwlr_screencopy_manager_v1"
+        fi
+        if ! printf '%s\n' "$WI" | grep -qE 'zwp_linux_dmabuf_v1|wl_shm'; then
+            out cpu no_capture_buffer "compositor lacks dmabuf/wl_shm"
+        fi
+    fi
+fi
+
+# Devices exist but we could not positively identify a GPU renderer.
+out inconclusive cannot_verify_gpu "devices present; EGL/Vulkan/nvidia-smi did not positively confirm NVIDIA"

@@ -1,0 +1,33 @@
+kind	name	ref/url	sha256	size	notes
+source	Sunshine	commit 30662b32a06664afcef4a06b81cb0cbc7593e9d7 / tree 8c2157f35962e6037d2a5e0b2c97e453c546581a (github.com/LizardByte/Sunshine)	-	-	fetched by commit; retained tarball non-git; P13b patch 06cd6db7976b7fd9c08c6ef3051dd8d97f7ff5375eaaf47d3a762a7df4ef1713/22210
+source	libvirtualhid	commit bef56cead609cb5d181c85cf20f4f521f70061f2 / tree c4c4eac2438b163e6415bb885d5efeea70b4cf06 (github.com/LizardByte/libvirtualhid)	-	-	git pin; P13a patch 2dc1f08310d5d9ac2ef0e611108eaba7498d674aa2fc85d6e97c49c66e3d3998/3449
+source	MWS v3.1.0	official moonlight-web-x86_64-unknown-linux-gnu.tar.gz	58340917c8741d993421b28f1464be4c55715c06f2f01af79c2bc0267bb0e8aa	10074616	official release; web-server c258062f9963fb6c6f4e5dce6be3043a77b3676f94a92075b2b479ba7a2e146a/26617984; 78-lock build in recipe/
+source	public core v0.1.0	source tarball d69a649f4614bfab11a63c843f3d349c6bc400c9a7b4007e0206407773438175 / source commit 68dbd1becbe327afe64faa9445730a69ecdddad4	-	523679	runtime/wayland/inputs/; public core MPL-2.0
+patch	P13a libvirtualhid	patches/p13a/libvirtualhid-p13a-components.patch	2dc1f08310d5d9ac2ef0e611108eaba7498d674aa2fc85d6e97c49c66e3d3998	3449	production patch (MIT core)
+patch	P13b Sunshine	patches/p13b/sunshine-p13b-switch-rumble-30662b32.patch	06cd6db7976b7fd9c08c6ef3051dd8d97f7ff5375eaaf47d3a762a7df4ef1713	22210	production patch (GPL-3.0 derivative)
+patch	QA test target	qa/p13b-focused-test-target.patch	b4a7b25601f9288523afcb2fc1a318f8b3fae3dbb56bf6c53951618373aff7ae	2302	QA-only, not production
+build_script	source-builder.sh	source-builder.sh	5bdd848033af0c4c4cc1c945c6b061b1a89ec6a2daa76110adefa086c37eb17d	-	standalone --fetch/--verify/--configure/--build/--manifest/--assembly/--pristine
+build_script	build-fixed-lvh.sh	recipe/build-fixed-lvh.sh	1285fdea96051162065e7d055ebf21941507b7c324b3db223dd9b474cd7dd538	fixed CPU P13a build (production target gamepad_adapter)
+build_script	build-fixed-sunshine.sh	recipe/build-fixed-sunshine.sh	3527129a45239e7f2a491189f355aebe64e4f8862305631f1558a1ada1f9c7f4	fixed CPU P13b build (no CUDA; sunshine target)
+build_script	build-production.sh	recipe/build-production.sh	2ce6980f763b01cba2d4da9fe9a6a4dc32d98c6fdaed06a9c333e770cee221eb	clean assembly; SOURCE_MANIFEST support; no old-image COPY/host CA
+build_script	Containerfile.main	recipe/Containerfile.main	(see CLEAN-MANIFEST.sha256)	-	production Containerfile
+build_script	Containerfile.mws	recipe/Containerfile.mws	(see CLEAN-MANIFEST.sha256)	-	MWS 78-lock build
+build_script	build-mws-image.sh	recipe/build-mws-image.sh	(see CLEAN-MANIFEST.sha256)	-	MWS archive verify/stage/build
+build_script	verify-mws-release.sh	recipe/verify-mws-release.sh	(see CLEAN-MANIFEST.sha256)	-	MWS official release verify
+build_script	fetch-ca-certificates.sh	recipe/fetch-ca-certificates.sh	(see CLEAN-MANIFEST.sha256)	-	CA fetch
+build_script	wayland build.sh	runtime/wayland/build.sh	820db5b9a14346e2d5ee9248eeb6719d8069944d6142ecfa5b4c1f1b55fc0601	clean-layout bridge build; tracked inputs; optional ABI
+input	public_core_tar	runtime/wayland/inputs/libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz	0315c2665f381aeddf8ed4e8df04351ae2f5e2c6df2750118b954091a869f14d	1012819	assembly input; public core MPL-2.0
+input	public_core_source_tar	runtime/wayland/inputs/libvirtualinput-core-0.1.0-source.tar.gz	d69a649f4614bfab11a63c843f3d349c6bc400c9a7b4007e0206407773438175	523679	wayland build input; MPL-2.0
+input	internal_tools_tar	runtime/wayland/inputs/5c8acd8-tools-allowlist.tar.gz	e68cdbb7d13b7aed0042309b42ec604bb0da710c768083f3b8e1786232c9c620	400709	wayland build input; MPL-2.0
+input	bridge retained	accepted final reference build output	79243b11bf46c40a9d0c32579a1285f649189be573159a0dc03822778694a30b	40824	assembly input (fixed SHA)
+input	bridge clean build	runtime/wayland/build.sh --build output	80c2eff27c257dadbf28d389c5cc549a7f96d71f1d29253c97c830c3f54a3c93	40824	source mode (same size, different build root); not bit-identical
+input	gamepad_tester	runtime/gamepad_tester.c + runtime/gamepad-tester-build.txt	370ddf035bda4608781cd9e5c5c2338eebba7078dbf1e8fa923e4170a4d9c8de	41496	build output; SDL2/SDL2_ttf
+input	desktop	runtime/gamepad-tester.desktop	64e76794ad2bcc8d4ea51baa917c91e05cc5828ac3955882c0dedb318246722c	266	assembly input
+input	CA deb	snapshot 20261231T000000Z ca-certificates_20250419+deb13u1_all.deb	c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54	160720	canonical CA source
+input	canonical CA bundle	recipe/ca-certificates-canonical.crt	e9c7b63ee2623386e9b0a3ee32f499d01a8ea23dc83b8383ddff9f8e749543b7	222073	148 certs; canonical Debian bundle
+lock	packages-main.lock	recipe/packages-main.lock	fb1110ec0a146204fe5ae7df9e246d3e6cd20405168abf67c0d7905cc67f17e2	-	432 rows
+lock	packages-mws.lock	recipe/packages-mws.lock	aeb60ffb054c8e66dfb45144523d0bfb6dea98a9ac8fe8f8488b9041333964f9	-	78 rows (subset of main)
+lock	snapshot.sources	recipe/snapshot.sources	ebc55e259820e055e83332a966672a92c23087b1e84a7d535a580facdb52e91a	-	20261231 signed snapshot source table
+manifest	CLEAN-MANIFEST.sha256	CLEAN-MANIFEST.sha256	(see file)	-	70 entries; mode+sha256+path; 0 mismatches; full clean-root file manifest
+output	lvh gamepad_adapter	source mode build	58f45d9be7d2ce5d90f08a1271ec51c2719f922ae6afc0f9d24f84d2eb9e2018	537320	MATCH retained/production
+output	Sunshine production	source/assembly	81c32f381206f1b054b94ec454ed4f33d53cb82270020147c6897d2bf2b42923	73738952	MATCH retained/production
