@@ -120,6 +120,42 @@ The LOGIN_ONLY=1 + alternate-ports path was exercised to delivery by the
 existing real full CPU cycle harness; this docs-only correction adds no new
 live run and does not claim unverified launcher modes.
 
+## Menu repair when `menu.xml.tmp` remains (public 2-container runtime)
+
+The public 2-container `runtime/session-unified.sh` writes
+`$HOME/.config/labwc/menu.xml.tmp` and then moves it to `menu.xml`.  If a start
+was interrupted, a leftover `menu.xml.tmp` can exist.  This is a provisional
+manual repair, not a normal startup path; the AIO uses atomic
+`aio-merge-menu.py`/`aio-merge-rc.py` writes and has no runtime `menu.xml.tmp`.
+
+```sh
+CFG="$HOME/.config/labwc"          # persistent home, adjust if different
+TMP="$CFG/menu.xml.tmp"
+[ -s "$TMP" ] || { echo "no menu.xml.tmp"; exit 0; }
+
+# 1) Validate the candidate XML before replacing the live menu.
+if python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$TMP"; then
+    mv "$TMP" "$CFG/menu.xml"
+    echo "menu.xml.tmp validated and moved to menu.xml"
+else
+    echo "menu.xml.tmp is invalid XML; preserving it as menu.xml.bad" >&2
+    mv "$TMP" "$CFG/menu.xml.bad"
+    # Restore/generate a known-good menu.xml (use the installed generator or
+    # your last known-good copy) before reloading:
+    #   labwc-menu-pipe.py full > "$CFG/menu.xml"   # if available
+fi
+
+# 2) Ask labwc to reload the menu (SIGHUP).  If the compositor does not pick
+#    it up, use your normal session/compositor restart instead of editing
+#    menu.xml in place while labwc is running.
+pkill -HUP labwc 2>/dev/null || true
+```
+
+If the candidate is valid but the live menu still looks stale, verify the
+moving user/session and reload again; do not overwrite a known-good
+`menu.xml` with an unvalidated temp file.  No immutable public image change is
+required for this repair.
+
 ## Source-mode assembly (exact commands)
 
 Fixed-SHA assembly (distributed default) uses the pinned production inputs:
