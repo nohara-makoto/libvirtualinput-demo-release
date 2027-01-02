@@ -1,5 +1,22 @@
 # libvirtualinput-demo — clean source/recipe/build staging
 
+> **MIGRATION NOTICE**: The canonical source is
+> `nohara-makoto/libvirtualinput-core` main
+> `82cad673add33e9540690e05f9ff9231b4e144be`
+> (`demos/two-container/` + Core Release / `docs/quick-start.md`).  This
+> repository is retained as the legacy 2-container clean source/recipe for
+> reproduction and old `FROM` inputs; its recipes/manifests/OCI digests are
+> unchanged.  It is archived after migration confirmation (no deletion).
+
+## Current canonical track (not this repo as the primary source)
+
+- Core: public core main `82cad673add33e9540690e05f9ff9231b4e144be` +
+  v0.1.0 GitHub Release tarball / `docs/quick-start.md`.
+- 2-container compatibility: `demos/two-container/` in public core; this
+  repo's clean source/recipe is the legacy reproduction input.
+- OCI base digests/old tags used by the legacy recipe remain available and
+  unchanged.
+
 Clean, owner-managed staging for the CPU demo candidate: source/patch/recipe/
 runtime inputs, the MWS source closure, public provenance data, licenses/notices,
 and reproduction/verification manifests. This is the public-equivalent clean
