@@ -115,3 +115,12 @@ the necessary source archives are upstream artifacts, not vendored here. This
 root is the public source for the CPU first release; the accepted CPU digests
 are public and anonymously read back (see the GHCR section). No new OCI
 build/rebuild is made here.
+## Canonical entry / demos
+
+The canonical public entry point for the 2-container demo source/recipe is the
+public core repository's `demos/two-container/`:
+https://github.com/nohara-makoto/libvirtualinput-core/tree/main/demos/two-container
+
+This repository remains the clean 2-container source/recipe/compatibility tree.
+The public core `demos/two-container` includes this clean tree.  The Core v0.1.0
+product/distribution remains the parent core release.
